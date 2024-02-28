@@ -4,13 +4,13 @@
 <br />
 <div align="center">
 
-  <h1 align="center">NAME OF CHOSEN GAME</h1>
+  <h1 align="center">Vampire Survivors</h1>
 
   <p align="center">
-    Short description of the game.
+   The player controls an automatically attacking character while fighting against continuous waves of monsters, with the goal being to survive the onslaught for as long as possible and unlock additional characters, weapons, and relics for subsequent sessions. 
     <br />
     <strong>Original game : </strong>
-    <a href="https://www.google.be/"><strong>General info »</strong></a>
+    <a href="https://en.wikipedia.org/wiki/Vampire_Survivors"><strong>General info »</strong></a>
     ·
     <a href="https://www.google.be/"><strong>Youtube video »<strong></a>
     <br />
@@ -144,9 +144,9 @@ Explain where you applied inheritance (mandatory).
 <!-- CONTACT -->
 ## Contact
 
-Your Name - email@student.howest.be
+Ryan Mus -ryan.mus@student.howest.be
 
-Project Link: [https://github.com/your_username/repo_name](https://github.com/your_username/repo_name)
+Project Link: [https://github.com/HowestDAE/dae27-RyanMus](https://github.com/HowestDAE/dae27-RyanMus)
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
