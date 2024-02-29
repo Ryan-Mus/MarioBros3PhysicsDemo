@@ -12,7 +12,7 @@
     <strong>Original game : </strong>
     <a href="https://en.wikipedia.org/wiki/Vampire_Survivors"><strong>General info »</strong></a>
     ·
-    <a href="https://www.google.be/"><strong>Youtube video »<strong></a>
+    <a href="https://vimeo.com/917871145?share=copy"><strong>Vimei video »<strong></a>
     <br />
     <br />
   </p>
