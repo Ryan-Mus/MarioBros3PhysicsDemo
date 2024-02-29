@@ -12,7 +12,7 @@
     <strong>Original game : </strong>
     <a href="https://en.wikipedia.org/wiki/Vampire_Survivors"><strong>General info »</strong></a>
     ·
-    <a href="https://vimeo.com/917871145?share=copy"><strong>Vimei video »<strong></a>
+    <a href="https://vimeo.com/917871145?share=copy"><strong>Vimeo video »<strong></a>
     <br />
     <br />
   </p>
@@ -46,12 +46,14 @@
 <!-- ABOUT THE PROJECT -->
 ## About The Project
 
-TODO: add screenshot 
+![image](https://github.com/HowestDAE/dae27-RyanMus/assets/153521842/7da7ff0c-7459-4aa5-9038-e98b468fa45a)
+
 
 Here's why:
-TODO: describe why you chose this game 
-* reason 1
-* reason .. 
+* I have played and enjoyed this game for 20 hours+
+* The Gameplay and progression is very satisfying
+* This will be the righ amount of challenge
+* There is room for creative additions
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -61,23 +63,25 @@ TODO: describe why you chose this game
 This section gives a clear and detailed overview of which parts of the original game I planned to make.
 
 ### The minimum I will most certainly develop:
-* .. 
-* .. 
+* 3 types of enemies
+* 3 weapons with progression
+* 1 level/map
+* Level progression, movement, ...
 
 ### What I will probably make as well:
-* .. 
-* .. 
+* Waves of diffrent behavior enemies 
+* Boss Enemy once per 5 minutres
 
 ### What I plan to create if I have enough time left:
-* .. 
-* .. 
+* More diffrent weapons and enemies
+* Achievements
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 
 <!-- GETTING STARTED -->
 ## Getting Started
-Detailed instructions on how to run your game project are in this section.
+
 
 ### Prerequisites
 
@@ -96,12 +100,13 @@ Explain which project (version) must be run.
 <!-- HOW TO PLAY -->
 ## How to play
 
-Use this space to show useful examples of how a game can be played. 
-Additional screenshots and demos work well in this space. 
+Aim by walking towards enemies. Pick up gems to level up and to find new weapons.
+Survive the waves of enemies as long as possible.
+
 
 ### Controls
-* keys, .. 
-* .. 
+* WASD to move
+* Hold LMB to move with joystick
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
