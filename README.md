@@ -4,15 +4,15 @@
 <br />
 <div align="center">
 
-  <h1 align="center">Vampire Survivors</h1>
+  <h1 align="center">Super Mario Bros </h1>
 
   <p align="center">
-   The player controls an automatically attacking character while fighting against continuous waves of monsters, with the goal being to survive the onslaught for as long as possible and unlock additional characters, weapons, and relics for subsequent sessions. 
+   The player controls an man who need to save the princess by destroying the goombas and running to castle
     <br />
     <strong>Original game : </strong>
-    <a href="https://en.wikipedia.org/wiki/Vampire_Survivors"><strong>General info »</strong></a>
+    <a href="https://en.wikipedia.org/wiki/Super_Mario_Bros."><strong>General info »</strong></a>
     ·
-    <a href="https://vimeo.com/917871145?share=copy"><strong>Vimeo video »<strong></a>
+    <a href="https://www.youtube.com/watch?v=-avspZlbOWU"><strong>Youtube video »<strong></a>
     <br />
     <br />
   </p>
@@ -45,15 +45,13 @@
 
 <!-- ABOUT THE PROJECT -->
 ## About The Project
-
-![image](https://github.com/HowestDAE/dae27-RyanMus/assets/153521842/7da7ff0c-7459-4aa5-9038-e98b468fa45a)
+![image](https://github.com/HowestDAE/dae27-RyanMus/assets/153521842/e19ae4b0-13b7-4acd-8b23-3dd1e958dad7)
 
 
 Here's why:
-* I have played and enjoyed this game for 20 hours+
-* The Gameplay and progression is very satisfying
+* The Gameplay is very satisfying
 * This will be the righ amount of challenge
-* There is room for creative additions
+* It is a classic
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -63,17 +61,17 @@ Here's why:
 This section gives a clear and detailed overview of which parts of the original game I planned to make.
 
 ### The minimum I will most certainly develop:
-* 3 types of enemies
-* 3 weapons with progression
-* 1 level/map
-* Level progression, movement, ...
+* Movement, Destroy blocks
+* Goombas, mushrooms
+* 1 level
+* Fire Mario
 
 ### What I will probably make as well:
-* Waves of diffrent behavior enemies 
-* Boss Enemy once per 5 minutres
+* Hidden tube level
+* Coins
 
 ### What I plan to create if I have enough time left:
-* More diffrent weapons and enemies
+* Mulitple levels
 * Achievements
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
@@ -100,13 +98,11 @@ Explain which project (version) must be run.
 <!-- HOW TO PLAY -->
 ## How to play
 
-Aim by walking towards enemies. Pick up gems to level up and to find new weapons.
-Survive the waves of enemies as long as possible.
+Space to jump A and D to move sideways
 
 
 ### Controls
-* WASD to move
-* Hold LMB to move with joystick
+* Space and A, D
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
