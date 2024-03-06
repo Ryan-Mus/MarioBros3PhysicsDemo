@@ -4,7 +4,7 @@
 <br />
 <div align="center">
 
-  <h1 align="center">Super Mario Bros </h1>
+  <h1 align="center">Super Mario Bros 3. </h1>
 
   <p align="center">
    The player controls an man who need to save the princess by destroying the goombas and running to castle
@@ -12,7 +12,7 @@
     <strong>Original game : </strong>
     <a href="https://en.wikipedia.org/wiki/Super_Mario_Bros."><strong>General info »</strong></a>
     ·
-    <a href="https://www.youtube.com/watch?v=-avspZlbOWU"><strong>Youtube video »<strong></a>
+    <a href="https://www.youtube.com/watch?v=7UwHQfmy3ZU"><strong>Youtube video »<strong></a>
     <br />
     <br />
   </p>
@@ -61,10 +61,9 @@ Here's why:
 This section gives a clear and detailed overview of which parts of the original game I planned to make.
 
 ### The minimum I will most certainly develop:
-* Movement, Destroy blocks
-* Goombas, mushrooms
-* 1 level
-* Fire Mario
+* Movement, Destroy blocks, slide, fly
+* Goombas, powerups,
+* World 1-2
 
 ### What I will probably make as well:
 * Hidden tube level
