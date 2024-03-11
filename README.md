@@ -4,15 +4,15 @@
 <br />
 <div align="center">
 
-  <h1 align="center">Vampire Survivors</h1>
+  <h1 align="center">Super Mario Bros 3. </h1>
 
   <p align="center">
-   The player controls an automatically attacking character while fighting against continuous waves of monsters, with the goal being to survive the onslaught for as long as possible and unlock additional characters, weapons, and relics for subsequent sessions. 
+   The player controls an man who need to save the princess by destroying the goombas and running to castle
     <br />
     <strong>Original game : </strong>
-    <a href="https://en.wikipedia.org/wiki/Vampire_Survivors"><strong>General info »</strong></a>
+    <a href="https://en.wikipedia.org/wiki/Super_Mario_Bros."><strong>General info »</strong></a>
     ·
-    <a href="https://vimeo.com/917871145?share=copy"><strong>Vimei video »<strong></a>
+    <a href="https://www.youtube.com/watch?v=7UwHQfmy3ZU"><strong>Youtube video »<strong></a>
     <br />
     <br />
   </p>
@@ -45,13 +45,13 @@
 
 <!-- ABOUT THE PROJECT -->
 ## About The Project
+![image](https://github.com/HowestDAE/dae27-RyanMus/assets/153521842/e19ae4b0-13b7-4acd-8b23-3dd1e958dad7)
 
-TODO: add screenshot 
 
 Here's why:
-TODO: describe why you chose this game 
-* reason 1
-* reason .. 
+* The Gameplay is very satisfying
+* This will be the righ amount of challenge
+* It is a classic
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -61,23 +61,24 @@ TODO: describe why you chose this game
 This section gives a clear and detailed overview of which parts of the original game I planned to make.
 
 ### The minimum I will most certainly develop:
-* .. 
-* .. 
+* Movement, Destroy blocks, slide, fly
+* Goombas, powerups,
+* World 1-2
 
 ### What I will probably make as well:
-* .. 
-* .. 
+* Hidden tube level
+* Coins
 
 ### What I plan to create if I have enough time left:
-* .. 
-* .. 
+* Mulitple levels
+* Achievements
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 
 <!-- GETTING STARTED -->
 ## Getting Started
-Detailed instructions on how to run your game project are in this section.
+
 
 ### Prerequisites
 
@@ -96,12 +97,11 @@ Explain which project (version) must be run.
 <!-- HOW TO PLAY -->
 ## How to play
 
-Use this space to show useful examples of how a game can be played. 
-Additional screenshots and demos work well in this space. 
+Space to jump A and D to move sideways
+
 
 ### Controls
-* keys, .. 
-* .. 
+* Space and A, D
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
