@@ -5,7 +5,7 @@ VisualStudioVersion = 17.4.33205.214
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Engine", "Engine\Engine.vcxproj", "{5ADAB721-CB6C-4EF5-89EB-20EC51A13CFC}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Vampire Survivors", "Vampire Survivors\Vampire Survivors.vcxproj", "{97597348-0FEE-4FBA-95FF-7351BA07773E}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SuperMarioBros3", "SuperMarioBros3\SuperMarioBros3.vcxproj", "{30F51A03-9562-4DD4-9B04-4AAEC4B64CF3}"
 	ProjectSection(ProjectDependencies) = postProject
 		{5ADAB721-CB6C-4EF5-89EB-20EC51A13CFC} = {5ADAB721-CB6C-4EF5-89EB-20EC51A13CFC}
 	EndProjectSection
@@ -26,14 +26,14 @@ Global
 		{5ADAB721-CB6C-4EF5-89EB-20EC51A13CFC}.Release|x64.Build.0 = Release|x64
 		{5ADAB721-CB6C-4EF5-89EB-20EC51A13CFC}.Release|x86.ActiveCfg = Release|Win32
 		{5ADAB721-CB6C-4EF5-89EB-20EC51A13CFC}.Release|x86.Build.0 = Release|Win32
-		{97597348-0FEE-4FBA-95FF-7351BA07773E}.Debug|x64.ActiveCfg = Debug|x64
-		{97597348-0FEE-4FBA-95FF-7351BA07773E}.Debug|x64.Build.0 = Debug|x64
-		{97597348-0FEE-4FBA-95FF-7351BA07773E}.Debug|x86.ActiveCfg = Debug|Win32
-		{97597348-0FEE-4FBA-95FF-7351BA07773E}.Debug|x86.Build.0 = Debug|Win32
-		{97597348-0FEE-4FBA-95FF-7351BA07773E}.Release|x64.ActiveCfg = Release|x64
-		{97597348-0FEE-4FBA-95FF-7351BA07773E}.Release|x64.Build.0 = Release|x64
-		{97597348-0FEE-4FBA-95FF-7351BA07773E}.Release|x86.ActiveCfg = Release|Win32
-		{97597348-0FEE-4FBA-95FF-7351BA07773E}.Release|x86.Build.0 = Release|Win32
+		{30F51A03-9562-4DD4-9B04-4AAEC4B64CF3}.Debug|x64.ActiveCfg = Debug|x64
+		{30F51A03-9562-4DD4-9B04-4AAEC4B64CF3}.Debug|x64.Build.0 = Debug|x64
+		{30F51A03-9562-4DD4-9B04-4AAEC4B64CF3}.Debug|x86.ActiveCfg = Debug|Win32
+		{30F51A03-9562-4DD4-9B04-4AAEC4B64CF3}.Debug|x86.Build.0 = Debug|Win32
+		{30F51A03-9562-4DD4-9B04-4AAEC4B64CF3}.Release|x64.ActiveCfg = Release|x64
+		{30F51A03-9562-4DD4-9B04-4AAEC4B64CF3}.Release|x64.Build.0 = Release|x64
+		{30F51A03-9562-4DD4-9B04-4AAEC4B64CF3}.Release|x86.ActiveCfg = Release|Win32
+		{30F51A03-9562-4DD4-9B04-4AAEC4B64CF3}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
