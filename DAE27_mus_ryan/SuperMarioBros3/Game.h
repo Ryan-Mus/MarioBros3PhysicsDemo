@@ -2,7 +2,6 @@
 #include "BaseGame.h"
 #include "SVGParser.h"
 #include "Texture.h"
-#include "SquareSmiley.h"
 #include "Camera.h"
 #include <iostream>
 class Game : public BaseGame
@@ -29,7 +28,6 @@ public:
 private:
 	std::vector<std::vector<Point2f>> m_MapVertices;
 	Texture* m_pMapTexture;
-	SquareSmiley* m_pSquare;
 	Camera* m_pCamera;
 	// FUNCTIONS
 	void Initialize();

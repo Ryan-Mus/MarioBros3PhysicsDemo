@@ -1,0 +1,32 @@
+#pragma once
+#include "texture.h"
+#include "vector2f.h"
+#include <vector>
+#include "utils.h"
+class Mario
+{
+	enum class MarioState
+	{
+		jumping,
+		falling,
+		ducking,
+		none,
+	};
+public:
+	Mario(Texture* spritesheet, const Point2f& startPos);
+	~Mario();
+
+	void Draw() const;
+	void Update(float elapsedSec, std::vector<std::vector<Point2f>> Vertices, const Uint8* pStates);
+	void Animate(float elapsedSec);
+	void CheckCollision(std::vector<std::vector<Point2f>> Vertices);
+	void Move(const Uint8* pStates);
+private:
+	Point2f m_CenterPos;
+	Vector2f m_Velocity;
+	Texture* m_pSpriteSheet;
+	Rectf m_ScrRectSprite;
+	MarioState m_MarioState;
+	bool IsRight;
+};
+

@@ -12,7 +12,7 @@ int SDL_main(int argv, char** args)
 
 	StartHeapControl();
 
-	Game* pGame{ new Game{ Window{ "Project name - Name, first name - 1DAEXX", 846.f , 500.f } } };
+	Game* pGame{ new Game{ Window{ "Super Mario Bro's 3 - Mus, first Ryan - 1DAE27", 240.f , 256.f } } };
 	pGame->Run();
 	delete pGame;
 

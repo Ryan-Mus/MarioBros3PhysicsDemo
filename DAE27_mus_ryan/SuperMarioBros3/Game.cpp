@@ -15,7 +15,6 @@ Game::~Game( )
 void Game::Initialize( )
 {
 	m_pMapTexture = new Texture{ "Stage 1-2.png" };
-	m_pSquare = new SquareSmiley{ Point2f{10.f,700.f} };
 	m_pCamera = new Camera{GetViewPort().width,GetViewPort().height};
 	SVGParser::GetVerticesFromSvgFile("Stage 1-2.svg", m_MapVertices);
 }
@@ -23,13 +22,11 @@ void Game::Initialize( )
 void Game::Cleanup( )
 {
 	delete m_pMapTexture;
-	delete m_pSquare;
 	delete m_pCamera;
 }
 
 void Game::Update( float elapsedSec )
 {
-	m_pSquare->Update(elapsedSec, m_MapVertices);
 	// Check keyboard state
 	//const Uint8 *pStates = SDL_GetKeyboardState( nullptr );
 	//if ( pStates[SDL_SCANCODE_RIGHT] )
@@ -45,9 +42,8 @@ void Game::Update( float elapsedSec )
 void Game::Draw() const
 {
 	ClearBackground();
-	m_pCamera->Aim(m_pMapTexture->GetWidth(), m_pMapTexture->GetHeight(), m_pSquare->GetPosition());
+	m_pCamera->Aim(m_pMapTexture->GetWidth(), m_pMapTexture->GetHeight(), Point2f{});
 	m_pMapTexture->Draw();
-	m_pSquare->Draw();
 	m_pCamera->Reset();
 	
 }
@@ -81,8 +77,6 @@ void Game::ProcessMouseMotionEvent( const SDL_MouseMotionEvent& e )
 
 void Game::ProcessMouseDownEvent( const SDL_MouseButtonEvent& e )
 {
-	m_pSquare->SetPosition(m_pSquare->GetPosition().x+(float(e.x)-GetViewPort().width/2), m_pSquare->GetPosition().y + (float(e.y) - GetViewPort().height/2));
-	std::cout << static_cast<float>(e.x) << ", " << static_cast<float>(e.y) << " world space\n";
 	//std::cout << "MOUSEBUTTONDOWN event: ";
 	//switch ( e.button )
 	//{
