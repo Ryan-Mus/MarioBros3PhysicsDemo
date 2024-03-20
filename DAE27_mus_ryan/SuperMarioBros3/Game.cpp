@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "Game.h"
+#include "utils.h"
 
 Game::Game( const Window& window ) 
 	:BaseGame{ window }
@@ -16,6 +17,7 @@ void Game::Initialize( )
 {
 	m_pMapTexture = new Texture{ "Stage 1-2.png" };
 	m_pCamera = new Camera{GetViewPort().width,GetViewPort().height};
+	m_pPlayer = new Mario{ nullptr,Point2f{20.f,500.f} };
 	SVGParser::GetVerticesFromSvgFile("Stage 1-2.svg", m_MapVertices);
 }
 
@@ -23,27 +25,26 @@ void Game::Cleanup( )
 {
 	delete m_pMapTexture;
 	delete m_pCamera;
+	delete m_pPlayer;
 }
 
 void Game::Update( float elapsedSec )
 {
-	// Check keyboard state
-	//const Uint8 *pStates = SDL_GetKeyboardState( nullptr );
-	//if ( pStates[SDL_SCANCODE_RIGHT] )
-	//{
-	//	std::cout << "Right arrow key is down\n";
-	//}
-	//if ( pStates[SDL_SCANCODE_LEFT] && pStates[SDL_SCANCODE_UP])
-	//{
-	//	std::cout << "Left and up arrow keys are down\n";
-	//}
+	const Uint8 *pStates = SDL_GetKeyboardState( nullptr );
+	m_pPlayer->Update(elapsedSec, m_MapVertices, pStates);
 }
 
 void Game::Draw() const
 {
 	ClearBackground();
-	m_pCamera->Aim(m_pMapTexture->GetWidth(), m_pMapTexture->GetHeight(), Point2f{});
+	utils::SetColor(Color4f{ 0.f,0.f,0.f,1.f });
+	m_pCamera->Aim(m_pMapTexture->GetWidth(), m_pMapTexture->GetHeight(), m_pPlayer->GetPos());
 	m_pMapTexture->Draw();
+	for (std::vector<Point2f> vertices : m_MapVertices)
+	{
+		utils::DrawPolygon(vertices);
+	}
+	m_pPlayer->Draw();
 	m_pCamera->Reset();
 	
 }
@@ -112,6 +113,6 @@ void Game::ProcessMouseUpEvent( const SDL_MouseButtonEvent& e )
 
 void Game::ClearBackground( ) const
 {
-	glClearColor( 0.0f, 0.0f, 0.3f, 1.0f );
+	glClearColor( 0.0f, 0.0f, 0.0f, 1.0f );
 	glClear( GL_COLOR_BUFFER_BIT );
 }

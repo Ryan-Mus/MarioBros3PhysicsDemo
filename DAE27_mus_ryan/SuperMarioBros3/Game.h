@@ -4,6 +4,7 @@
 #include "Texture.h"
 #include "Camera.h"
 #include <iostream>
+#include "Mario.h"
 class Game : public BaseGame
 {
 public:
@@ -29,6 +30,7 @@ private:
 	std::vector<std::vector<Point2f>> m_MapVertices;
 	Texture* m_pMapTexture;
 	Camera* m_pCamera;
+	Mario* m_pPlayer;
 	// FUNCTIONS
 	void Initialize();
 	void Cleanup( );
