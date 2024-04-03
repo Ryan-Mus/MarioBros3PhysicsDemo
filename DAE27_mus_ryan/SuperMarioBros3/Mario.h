@@ -9,7 +9,7 @@ class Mario
 	enum class MarioState
 	{
 		jumping,
-		falling,
+		running,
 		ducking,
 		none,
 	};
@@ -23,6 +23,7 @@ public:
 	Point2f GetPos();
 private:
 	Point2f m_CenterPos;
+	Point2f m_PrevPos;
 	Vector2f m_Velocity;
 	Texture* m_pSpriteSheet;
 	Rectf m_ScrRectSprite;

@@ -37,15 +37,26 @@ void Game::Update( float elapsedSec )
 void Game::Draw() const
 {
 	ClearBackground();
-	utils::SetColor(Color4f{ 0.f,0.f,0.f,1.f });
-	m_pCamera->Aim(m_pMapTexture->GetWidth(), m_pMapTexture->GetHeight(), m_pPlayer->GetPos());
-	m_pMapTexture->Draw();
-	for (std::vector<Point2f> vertices : m_MapVertices)
+	
+	utils::SetColor(Color4f{ 1.f,0.f,0.f,1.f });
+	
+	
+	glPushMatrix();
 	{
-		utils::DrawPolygon(vertices);
+		//glScalef(2.f, 2.f, 1.f);
+		m_pCamera->Aim(m_pMapTexture->GetWidth(), m_pMapTexture->GetHeight(), m_pPlayer->GetPos());
+		m_pMapTexture->Draw();
+		for (std::vector<Point2f> vertices : m_MapVertices)
+		{
+			utils::DrawPolygon(vertices);
+		}
+		m_pPlayer->Draw();
+		m_pCamera->Reset();
 	}
-	m_pPlayer->Draw();
-	m_pCamera->Reset();
+	glPopMatrix();
+	
+	
+	
 	
 }
 void Game::ProcessKeyDownEvent( const SDL_KeyboardEvent & e )

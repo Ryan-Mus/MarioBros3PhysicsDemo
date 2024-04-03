@@ -27,7 +27,7 @@ void Camera::Aim(float levelW, float levelH, const Point2f& trackCenter)
 	}
 
 	glPushMatrix();
-	glTranslatef(-bottomleft.x, -bottomleft.y, 0.f);
+	glTranslatef(-bottomleft.x, -bottomleft.y,0);
 }
 
 Point2f Camera::Reset()
