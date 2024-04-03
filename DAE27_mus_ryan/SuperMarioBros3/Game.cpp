@@ -41,10 +41,8 @@ void Game::Draw() const
 	utils::SetColor(Color4f{ 1.f,0.f,0.f,1.f });
 	
 	
-	glPushMatrix();
-	{
-		//glScalef(2.f, 2.f, 1.f);
-		m_pCamera->Aim(m_pMapTexture->GetWidth(), m_pMapTexture->GetHeight(), m_pPlayer->GetPos());
+	
+		m_pCamera->Aim(m_pMapTexture->GetWidth(), m_pMapTexture->GetHeight()/2, m_pPlayer->GetPos());
 		m_pMapTexture->Draw();
 		for (std::vector<Point2f> vertices : m_MapVertices)
 		{
@@ -52,12 +50,6 @@ void Game::Draw() const
 		}
 		m_pPlayer->Draw();
 		m_pCamera->Reset();
-	}
-	glPopMatrix();
-	
-	
-	
-	
 }
 void Game::ProcessKeyDownEvent( const SDL_KeyboardEvent & e )
 {
