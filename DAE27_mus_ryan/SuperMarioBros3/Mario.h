@@ -4,6 +4,7 @@
 #include <vector>
 #include "utils.h"
 #include <iostream>
+#include "Physics.h"
 class Mario final
 {
 	enum class MarioState
@@ -14,20 +15,20 @@ class Mario final
 		none,
 	};
 public:
-	Mario(Texture* spritesheet, const Point2f& startPos);
+	Mario(Texture* spritesheet, const Point2f& startPos, const std::vector<std::vector<Point2f>>& Vertices);
 	~Mario();
 	Mario(const Mario& other) = delete;
 	Mario& operator=(const Mario& other) = delete;
 
 
 	void Draw() ;
-	void Update(float elapsedSec, std::vector<std::vector<Point2f>> Vertices, const Uint8* pStates);
+	void Update(float elapsedSec, const Uint8* pStates);
 	
 	Point2f GetPos();
 private:
 	Point2f m_CenterPos;
 	Point2f m_PrevPos;
-	Vector2f m_Velocity;
+	Vector2f m_PlayerForce;
 
 	Texture* m_pSpriteSheet;
 	
@@ -39,9 +40,9 @@ private:
 	float m_AccSec;
 	int m_FrameNr;
 
+	Physics m_Physics;
 
 	void Animate(float elapsedSec);
-	void CheckCollision(std::vector<std::vector<Point2f>> Vertices);
 	void Move(const Uint8* pStates);
 	void UpdateState();
 };

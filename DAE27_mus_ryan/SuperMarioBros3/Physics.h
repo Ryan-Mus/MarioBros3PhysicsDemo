@@ -4,18 +4,27 @@
 class Physics
 {
 public:
-	Physics();
+	Physics(const std::vector<std::vector<Point2f>>& mapVertices);
 
-	bool CheckCollision() const;
-	void UpdatePos(Point2f& pos);
-	void CalcForces();
+	void CalcCollision(const Point2f& pos);
+	void UpdatePos(Point2f& pos, float elapsedSec);
+
+	void SetPlayerInput(const Vector2f& playerForce);
+
+	Vector2f GetPlayerSpeed();
+	void SetPlayerSpeed(const Vector2f& velocity);
+	
 
 private:
 	std::vector<std::vector<Point2f>> m_MapVertices;
-	Point2f m_Pos;
-	float m_Radius;
-	float m_FrictionFactor;
-	float m_Mass;
+	
+	const float m_Radius;
+	const float m_StatFriction;
+	const float m_DynFriction;
+	const float m_BounceEnemy;
+	const float m_Mass;
+	
+	Vector2f m_Velocity;
 
 	Vector2f m_vPlayerInput;
 	Vector2f m_vGravity;
@@ -24,8 +33,9 @@ private:
 
 	Vector2f m_vNormal;
 
-	Vector2f GetTotalForce();
+	Vector2f GetTotalForce() const;
+	void CalcForces(const Point2f& lineStart, const Point2f& lineEnd);
+	bool IsCloseToLine(const Point2f& pos, const Point2f& lineStart, const Point2f& lineEnd);
 	
-
 };
 

@@ -17,8 +17,8 @@ void Game::Initialize( )
 {
 	m_pMapTexture = new Texture{ "Stage 1-2.png" };
 	m_pCamera = new Camera{GetViewPort().width,GetViewPort().height};
-	m_pPlayer = new Mario{ nullptr,Point2f{20.f,500.f} };
 	SVGParser::GetVerticesFromSvgFile("Stage 1-2.svg", m_MapVertices);
+	m_pPlayer = new Mario{ nullptr,Point2f{20.f,500.f},m_MapVertices };
 }
 
 void Game::Cleanup( )
@@ -31,7 +31,7 @@ void Game::Cleanup( )
 void Game::Update( float elapsedSec )
 {
 	const Uint8 *pStates = SDL_GetKeyboardState( nullptr );
-	m_pPlayer->Update(elapsedSec, m_MapVertices, pStates);
+	m_pPlayer->Update(elapsedSec,  pStates);
 }
 
 void Game::Draw() const
