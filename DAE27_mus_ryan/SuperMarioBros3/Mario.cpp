@@ -24,11 +24,11 @@ void Mario::Draw()
 		m_SrcRectSprite.width,
 		m_SrcRectSprite.height
 	};
-	utils::SetColor(Color4f{ 0.f, 0.f, 0.f, 1.f });
 
+	utils::SetColor(Color4f{ 0.f, 0.f, 0.f, 1.f });
 	utils::DrawRect(m_CenterPos.x - m_SrcRectSprite.width / 2, m_CenterPos.y - m_SrcRectSprite.height / 2, m_SrcRectSprite.width, m_SrcRectSprite.height);
-	utils::DrawLine(m_CenterPos, Point2f{ m_CenterPos.x + m_PlayerForce.x / 10.f, m_CenterPos.y + m_PlayerForce.y / 10.f });
 	utils::DrawEllipse(m_CenterPos, 10, 10);
+	m_Physics.DrawVectors(m_CenterPos);
 
 	glPushMatrix();
 	if (m_IsRight)
@@ -44,13 +44,11 @@ void Mario::Draw()
 
 void Mario::Update(float elapsedSec,  const Uint8* pStates)
 {
-	m_Physics.CalcCollision(m_CenterPos);
-	m_Physics.UpdatePos(m_CenterPos,elapsedSec);
-
 	Move(pStates);
 	UpdateState();
 	Animate(elapsedSec);
-
+	m_Physics.CalcCollision(m_CenterPos);
+	m_Physics.UpdatePos(m_CenterPos, elapsedSec);
 }
 
 void Mario::Animate(float elapsedSec)
@@ -106,11 +104,11 @@ void Mario::Move(const Uint8* pStates)
 {
 	if (pStates[SDL_SCANCODE_RIGHT] or pStates[SDL_SCANCODE_D])
 	{
-		m_PlayerForce.x = 1000.f;
+		m_PlayerForce.x = 500.f;
 	}
 	else if (pStates[SDL_SCANCODE_LEFT] or pStates[SDL_SCANCODE_A])
 	{
-		m_PlayerForce.x = -1000.f;
+		m_PlayerForce.x = -500.f;
 	}
 	else
 	{
@@ -120,7 +118,6 @@ void Mario::Move(const Uint8* pStates)
 	if ((pStates[SDL_SCANCODE_DOWN] or pStates[SDL_SCANCODE_S]) )//and m_IsGrounded)
 	{
 		m_MarioState = MarioState::ducking;
-		m_PlayerForce.y = 0.f;
 	}
 	else
 	{
@@ -129,8 +126,8 @@ void Mario::Move(const Uint8* pStates)
 
 	if ((pStates[SDL_SCANCODE_UP] or pStates[SDL_SCANCODE_W] or pStates[SDL_SCANCODE_SPACE]))//and m_IsGrounded)
 	{
-		
-		m_Physics.SetPlayerSpeed(Vector2f{ m_Physics.GetPlayerSpeed().x,100.f});
+		m_CenterPos.y++;
+		m_Physics.SetPlayerSpeed(Vector2f{ m_Physics.GetPlayerSpeed().x,200.f});
 		m_IsGrounded = false;
 	}
 	if (pStates[SDL_SCANCODE_R])

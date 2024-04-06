@@ -8,10 +8,10 @@ public:
 
 	void CalcCollision(const Point2f& pos);
 	void UpdatePos(Point2f& pos, float elapsedSec);
+	void DrawVectors(const Point2f& pos) const;
 
 	void SetPlayerInput(const Vector2f& playerForce);
-
-	Vector2f GetPlayerSpeed();
+	Vector2f GetPlayerSpeed() const;
 	void SetPlayerSpeed(const Vector2f& velocity);
 	
 
