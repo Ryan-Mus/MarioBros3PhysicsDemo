@@ -6,7 +6,7 @@ class Physics
 public:
 	Physics(const std::vector<std::vector<Point2f>>& mapVertices);
 
-	void CalcCollision(const Point2f& pos);
+	bool CalcCollision(const Point2f& pos);
 	void UpdatePos(Point2f& pos, float elapsedSec);
 	void DrawVectors(const Point2f& pos) const;
 

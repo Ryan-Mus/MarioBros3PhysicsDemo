@@ -40,13 +40,11 @@ void Game::Draw() const
 	
 	utils::SetColor(Color4f{ 1.f,0.f,0.f,1.f });
 	
-	
-	
 		m_pCamera->Aim(m_pMapTexture->GetWidth(), m_pMapTexture->GetHeight()/2, m_pPlayer->GetPos());
 		m_pMapTexture->Draw();
 		for (std::vector<Point2f> vertices : m_MapVertices)
 		{
-			utils::DrawPolygon(vertices);
+			utils::DrawPolygon(vertices,false);
 		}
 		m_pPlayer->Draw();
 		m_pCamera->Reset();
