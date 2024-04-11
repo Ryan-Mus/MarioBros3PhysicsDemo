@@ -5,7 +5,7 @@
 
 Physics::Physics(const std::vector<std::vector<Point2f>>& mapVertices):
     m_MapVertices{mapVertices}, m_Mass{1},m_BounceEnemy{0.5f},m_DynFriction{0.4f},m_StatFriction{0.5f},
-    m_Radius{10},m_vFriction{},m_vGravity{0,-500}, m_vNormal{}, m_vPlayerInput{},m_vReactForce{},m_Velocity{}
+    m_Radius{10},m_vFriction{},m_vGravity{0,-600}, m_vNormal{}, m_vPlayerInput{},m_vReactForce{},m_Velocity{}
 {
 }
 
@@ -41,14 +41,14 @@ bool Physics::CalcCollision(const Point2f& pos)
 void Physics::UpdatePos(Point2f& pos, float elapsedSec)
 {
     //std::cout << "Force: " << GetTotalForce() << std::endl;
-    float maxSpeedX{ 300.f };
+    float maxSpeedX{ 250.f };
     if(GetTotalForce().SquaredLength() > 100)
     {
         m_Velocity += GetTotalForce() / m_Mass * elapsedSec;
         if(abs(m_Velocity.x) > maxSpeedX) m_Velocity.x = std::copysign(maxSpeedX, m_Velocity.x);
         std::cout << m_Velocity << std::endl;
     }
-    if (m_Velocity.SquaredLength() < 2)
+    if (m_Velocity.SquaredLength() < 5)
     {
         m_Velocity = Vector2f{ 0,0 };
     }

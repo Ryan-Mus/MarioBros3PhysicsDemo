@@ -6,14 +6,17 @@ Mario::Mario(Texture* spritesheet, const Point2f& startPos, const std::vector<st
 	m_PlayerForce{}, m_CenterPos{ startPos }, m_IsRight{}, m_IsGrounded{ false }, m_FrameNr{},
 	m_SrcRectSprite{}, m_PrevPos{}, m_AccSec{}, m_MarioState{MarioState::none}, m_Physics{Vertices}
 {
-	
 	m_pSpriteSheet = new Texture{ "Mario&LuigiSpritesheet.png" };
+	m_SoundJump = new SoundEffect{ "Sounds/jump.wav" };
+	m_SoundJump->SetVolume(50);
 }
 
 Mario::~Mario()
 {
 	delete m_pSpriteSheet;
 	m_pSpriteSheet = nullptr;
+	delete m_SoundJump;
+	m_SoundJump = nullptr;
 }
 
 void Mario::Draw() 
@@ -129,13 +132,21 @@ void Mario::Move(const Uint8* pStates)
 		m_CenterPos.y++;
 		m_Physics.SetPlayerSpeed(Vector2f{ m_Physics.GetPlayerSpeed().x,350.f});
 		m_IsGrounded = false;
+		m_SoundJump->Play(false);
 	}
-	if (pStates[SDL_SCANCODE_R] or m_CenterPos.y < -10.f)
+	if (pStates[SDL_SCANCODE_R])
 	{
 		m_MarioState = MarioState::none;
 		m_CenterPos = Point2f{ 20.f,500.f };
 		m_Physics.SetPlayerSpeed(Vector2f{});
 	}
+	if (m_CenterPos.y < -10.f)
+	{
+		m_MarioState = MarioState::none;
+		m_CenterPos = Point2f{ 20.f,500.f };
+		m_Physics.SetPlayerSpeed(Vector2f{});
+	}
+	m_Physics.SetPlayerInput(m_PlayerForce);
 }
 
 void Mario::UpdateState()

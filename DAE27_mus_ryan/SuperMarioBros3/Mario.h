@@ -5,6 +5,8 @@
 #include "utils.h"
 #include <iostream>
 #include "Physics.h"
+#include "SoundEffect.h"
+
 class Mario final
 {
 	enum class MarioState
@@ -42,8 +44,11 @@ private:
 
 	Physics m_Physics;
 
+	SoundEffect* m_SoundJump;
+
 	void Animate(float elapsedSec);
 	void Move(const Uint8* pStates);
 	void UpdateState();
+	
 };
 

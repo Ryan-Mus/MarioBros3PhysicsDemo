@@ -19,6 +19,27 @@ void Game::Initialize( )
 	m_pCamera = new Camera{GetViewPort().width,GetViewPort().height};
 	SVGParser::GetVerticesFromSvgFile("Stage 1-2.svg", m_MapVertices);
 	m_pPlayer = new Mario{ nullptr,Point2f{20.f,500.f},m_MapVertices };
+
+	float mapHeight{ m_pMapTexture->GetHeight() };
+	m_pBlocks.reserve(40);
+
+	m_pBlocks.push_back(new Block{ Block::BlockType::lucky,Point2f{576.f,mapHeight - 352.f}});
+	m_pBlocks.push_back(new Block{ Block::BlockType::coin,Point2f{1056.f,mapHeight - 303.f} });
+	m_pBlocks.push_back(new Block{ Block::BlockType::coin,Point2f{1072.f,mapHeight - 303.f} });
+	m_pBlocks.push_back(new Block{ Block::BlockType::coin,Point2f{1088.f,mapHeight - 352.f} });
+	m_pBlocks.push_back(new Block{ Block::BlockType::coin,Point2f{1104.f,mapHeight - 352.f} });
+	m_pBlocks.push_back(new Block{ Block::BlockType::coin,Point2f{1120.f,mapHeight - 352.f} });
+	m_pBlocks.push_back(new Block{ Block::BlockType::coin,Point2f{1120.f,mapHeight - 288.f} });
+	m_pBlocks.push_back(new Block{ Block::BlockType::coin,Point2f{1136.f,mapHeight - 288.f} });
+	m_pBlocks.push_back(new Block{ Block::BlockType::coin,Point2f{1152.f,mapHeight - 288.f} });
+	m_pBlocks.push_back(new Block{ Block::BlockType::brick,Point2f{1184.f,mapHeight - 384.f} });
+	m_pBlocks.push_back(new Block{ Block::BlockType::brick,Point2f{1200.f,mapHeight - 384.f} });
+	m_pBlocks.push_back(new Block{ Block::BlockType::note,Point2f{1488.f,mapHeight - 288.f} });
+	m_pBlocks.push_back(new Block{ Block::BlockType::note,Point2f{1536.f,mapHeight - 288.f} });
+	m_pBlocks.push_back(new Block{ Block::BlockType::note,Point2f{1808.f,mapHeight - 336.f} });
+	m_pBlocks.push_back(new Block{ Block::BlockType::note,Point2f{1856.f,mapHeight - 320.f} });
+	m_pBlocks.push_back(new Block{ Block::BlockType::note,Point2f{1904.f,mapHeight - 304.f} });
+	m_pBlocks.push_back(new Block{ Block::BlockType::lucky,Point2f{2128.f,mapHeight - 352.f} });
 }
 
 void Game::Cleanup( )
@@ -26,12 +47,20 @@ void Game::Cleanup( )
 	delete m_pMapTexture;
 	delete m_pCamera;
 	delete m_pPlayer;
+	for (Block* blocks : m_pBlocks)
+	{
+		delete blocks;
+	}
 }
 
 void Game::Update( float elapsedSec )
 {
 	const Uint8 *pStates = SDL_GetKeyboardState( nullptr );
 	m_pPlayer->Update(elapsedSec,  pStates);
+	for (Block* blocks : m_pBlocks)
+	{
+		blocks->Update(elapsedSec);
+	}
 }
 
 void Game::Draw() const
@@ -45,6 +74,10 @@ void Game::Draw() const
 		for (std::vector<Point2f> vertices : m_MapVertices)
 		{
 			utils::DrawPolygon(vertices,false);
+		}
+		for (Block* blocks : m_pBlocks)
+		{
+			blocks->Draw();
 		}
 		m_pPlayer->Draw();
 		m_pCamera->Reset();
