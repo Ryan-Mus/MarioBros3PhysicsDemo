@@ -45,7 +45,8 @@
 
 <!-- ABOUT THE PROJECT -->
 ## About The Project
-![image](https://github.com/HowestDAE/dae27-RyanMus/assets/153521842/e19ae4b0-13b7-4acd-8b23-3dd1e958dad7)
+![image](https://github.com/HowestDAE/dae27-RyanMus/assets/153521842/effb97ee-5876-464a-8960-60d6daa1f14a)
+
 
 
 Here's why:
@@ -97,11 +98,13 @@ Explain which project (version) must be run.
 <!-- HOW TO PLAY -->
 ## How to play
 
-Space to jump A and D to move sideways
+Space/W/Up Arrow to jump
+A/LeftArrow and D/Right Arrow to move sideways
+S/Down Arrow to duck
 
 
 ### Controls
-* Space and A, D
+* Space, WASD/Arrows
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -112,10 +115,10 @@ Space to jump A and D to move sideways
 
 ### Object composition 
 If you applied object composition (optional); explain where and how.
-
+Mario class has a physics class to simulate the physics for movement
 ### Inheritance 
 Explain where you applied inheritance (mandatory).
-
+Diffrent types of enemies hqs same base class
 ### ..
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
