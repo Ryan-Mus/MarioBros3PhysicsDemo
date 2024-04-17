@@ -19,7 +19,12 @@ public:
 
 	void Draw() const;
 	void Update(float elapsedSec);
+
+	void SetIsHit(bool isHit);
 	void ChangeType(const BlockType& newBlockType);
+	BlockType GetType()const;
+	Point2f GetLeftBottom()const;
+	Rectf GetScrRect()const;
 
 	
 private:
@@ -28,11 +33,13 @@ private:
 
 	BlockType m_BlockType;
 	Rectf m_ScrRect;
-	Point2f m_Pos;
+	Point2f m_LeftBottom;
 
 	int m_NrFrames;
 	float m_CumSec;
 	int m_Frame;
+
+	bool m_IsHit;
 
 	void Animate(float elapsedSec);
 };

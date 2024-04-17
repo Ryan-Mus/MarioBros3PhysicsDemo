@@ -4,8 +4,8 @@
 Texture* Block::m_pSpriteSheet{ nullptr };
 int Block::m_InstanceCounter{ 0 };
 
-Block::Block(const BlockType& blockType, const Point2f& pos): m_BlockType{blockType},m_Pos{pos}
-,m_ScrRect{},m_CumSec{},m_NrFrames{},m_Frame{}
+Block::Block(const BlockType& blockType, const Point2f& pos): m_BlockType{blockType},m_LeftBottom{pos}
+,m_ScrRect{},m_CumSec{},m_NrFrames{},m_Frame{},m_IsHit{}
 {
 	if (m_InstanceCounter == 0)
 	{
@@ -26,7 +26,7 @@ Block::~Block()
 
 void Block::Draw() const
 {
-	Block::m_pSpriteSheet->Draw(Rectf{ m_Pos.x,m_Pos.y,m_ScrRect.width,m_ScrRect.height }, m_ScrRect);
+	Block::m_pSpriteSheet->Draw(Rectf{ m_LeftBottom.x,m_LeftBottom.y,m_ScrRect.width,m_ScrRect.height }, m_ScrRect);
 }
 
 void Block::Update(float elapsedSec)
@@ -34,9 +34,29 @@ void Block::Update(float elapsedSec)
 	Animate(elapsedSec);
 }
 
+void Block::SetIsHit(bool isHit)
+{
+	m_IsHit = isHit;
+}
+
 void Block::ChangeType(const BlockType& newBlockType)
 {
 	m_BlockType = newBlockType;
+}
+
+Block::BlockType Block::GetType() const
+{
+	return m_BlockType;
+}
+
+Point2f Block::GetLeftBottom() const
+{
+	return m_LeftBottom;
+}
+
+Rectf Block::GetScrRect() const
+{
+	return m_ScrRect;
 }
 
 void Block::Animate(float elapsedSec)

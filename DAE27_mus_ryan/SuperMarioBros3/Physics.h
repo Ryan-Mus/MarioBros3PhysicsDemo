@@ -1,12 +1,13 @@
 #pragma once
 #include <vector>
 #include "vector2f.h"
+#include "Block.h"
 class Physics
 {
 public:
 	Physics(const std::vector<std::vector<Point2f>>& mapVertices);
 
-	bool CalcCollision(const Point2f& pos);
+	bool CalcCollision(const Point2f& pos, const std::vector<Block*>& blocks);
 	void UpdatePos(Point2f& pos, float elapsedSec);
 	void DrawVectors(const Point2f& pos) const;
 
@@ -36,6 +37,7 @@ private:
 	Vector2f GetTotalForce() const;
 	void CalcForces(const Point2f& lineStart, const Point2f& lineEnd);
 	bool IsCloseToLine(const Point2f& pos, const Point2f& lineStart, const Point2f& lineEnd);
+	void Bounce(float bounceFactor);
 	
 };
 

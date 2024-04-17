@@ -4,7 +4,7 @@
 
 Mario::Mario(Texture* spritesheet, const Point2f& startPos, const std::vector<std::vector<Point2f>>& Vertices):
 	m_PlayerForce{}, m_CenterPos{ startPos }, m_IsRight{}, m_IsGrounded{ false }, m_FrameNr{},
-	m_SrcRectSprite{}, m_PrevPos{}, m_AccSec{}, m_MarioState{MarioState::none}, m_Physics{Vertices}
+	m_SrcRectSprite{}, m_AccSec{}, m_MarioState{MarioState::none}, m_Physics{Vertices}
 {
 	m_pSpriteSheet = new Texture{ "Mario&LuigiSpritesheet.png" };
 	m_SoundJump = new SoundEffect{ "Sounds/jump.wav" };
@@ -45,12 +45,12 @@ void Mario::Draw()
 	glPopMatrix();
 }
 
-void Mario::Update(float elapsedSec,  const Uint8* pStates)
+void Mario::Update(float elapsedSec,  const Uint8* pStates, const std::vector<Block*>& blocks)
 {
 	Move(pStates);
 	UpdateState();
 	Animate(elapsedSec);
-	m_IsGrounded = m_Physics.CalcCollision(m_CenterPos);
+	m_IsGrounded = m_Physics.CalcCollision(m_CenterPos,blocks);
 	m_Physics.UpdatePos(m_CenterPos, elapsedSec);
 }
 
@@ -156,7 +156,6 @@ void Mario::UpdateState()
 		if (m_Physics.GetPlayerSpeed().y > 1 and !m_IsGrounded)m_MarioState = MarioState::jumping;
 		else if (m_Physics.GetPlayerSpeed().x == 0)m_MarioState = MarioState::none;
 		else m_MarioState = MarioState::running;
-		
 	}
 	if (m_Physics.GetPlayerSpeed().x < 1)m_IsRight = false;
 	if (m_Physics.GetPlayerSpeed().x > 1)m_IsRight = true;

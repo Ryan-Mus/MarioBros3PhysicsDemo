@@ -9,7 +9,7 @@ Physics::Physics(const std::vector<std::vector<Point2f>>& mapVertices):
 {
 }
 
-bool Physics::CalcCollision(const Point2f& pos)
+bool Physics::CalcCollision(const Point2f& pos, const std::vector<Block*>& blocks)
 {
     bool groundCollision{false};
     int collisionCounter{};
@@ -23,7 +23,7 @@ bool Physics::CalcCollision(const Point2f& pos)
             if (IsCloseToLine(pos, prevVertice, m_MapVertices[i][j]))
             {
                 //std::cout << "Collision normal: " << m_vNormal << std::endl;
-                m_Velocity -= m_vNormal.DotProduct(m_Velocity) * m_vNormal;
+                Bounce(0);
                 CalcForces(prevVertice, m_MapVertices[i][j]);
                 collisionCounter++;
                 if (m_vNormal.y < 0)
@@ -33,6 +33,115 @@ bool Physics::CalcCollision(const Point2f& pos)
                 }
             }
         }
+    }
+    for (int i{}; i < blocks.size(); i++)
+    {
+        Block::BlockType blockType{ blocks[i]->GetType() };
+
+        Point2f LeftBottom{blocks[i]->GetLeftBottom()};
+        Point2f RightBottom{blocks[i]->GetLeftBottom().x+blocks[i]->GetScrRect().width,blocks[i]->GetLeftBottom().y};
+        Point2f LeftTop{ blocks[i]->GetLeftBottom().x,blocks[i]->GetLeftBottom().y + blocks[i]->GetScrRect().height };
+        Point2f RightTop{ blocks[i]->GetLeftBottom().x + blocks[i]->GetScrRect().width,blocks[i]->GetLeftBottom().y+ blocks[i]->GetScrRect().height};
+
+        m_vNormal = Vector2f{ 0,0 };
+        switch (blockType)
+        {
+            
+        case Block::BlockType::coin:
+            break;
+        case Block::BlockType::brick:
+            if (IsCloseToLine(pos, Point2f{ LeftTop.x+1,LeftTop.y }, Point2f{ RightTop.x-1,RightTop.y }))
+            {
+                Bounce(0);
+                CalcForces(LeftTop,RightTop);
+                collisionCounter++;
+                
+            }
+            if (IsCloseToLine(pos, Point2f{ LeftBottom.x + 1,LeftBottom.y }, Point2f{ RightBottom.x - 1,RightBottom.y }))
+            {
+                Bounce(0.5f);
+                CalcForces(LeftBottom, RightBottom);
+                collisionCounter++;
+                blocks[i]->SetIsHit(true);
+            }
+            if (IsCloseToLine(pos, Point2f{ LeftTop.x,LeftTop.y-2.5f }, Point2f{ LeftBottom.x,LeftBottom.y+2.5f }))
+            {
+                Bounce(0);
+                CalcForces(LeftTop, LeftBottom);
+                collisionCounter++;
+            }
+            if (IsCloseToLine(pos, Point2f{ RightTop.x,RightTop.y-2.5f }, Point2f{ RightBottom.x ,RightBottom.y+2.5f }))
+            {
+                Bounce(0);
+                CalcForces(RightTop, RightBottom);
+                collisionCounter++;
+            }
+            break;
+        case Block::BlockType::note:
+            if (IsCloseToLine(pos, Point2f{ LeftTop.x + 1,LeftTop.y }, Point2f{ RightTop.x - 1,RightTop.y }))
+            {
+                Bounce(0.9f);
+                CalcForces(LeftTop, RightTop);
+                collisionCounter++;
+            }
+            if (IsCloseToLine(pos, Point2f{ LeftBottom.x + 1,LeftBottom.y }, Point2f{ RightBottom.x - 1,RightBottom.y }))
+            {
+                Bounce(0.5f);
+                CalcForces(LeftBottom, RightBottom);
+                collisionCounter++;
+                blocks[i]->SetIsHit(true);
+            }
+            if (IsCloseToLine(pos, Point2f{ LeftTop.x,LeftTop.y - 2.5f }, Point2f{ LeftBottom.x,LeftBottom.y + 2.5f }))
+            {
+                Bounce(0);
+                CalcForces(LeftTop, LeftBottom);
+                collisionCounter++;
+            }
+            if (IsCloseToLine(pos, Point2f{ RightTop.x,RightTop.y - 2.5f }, Point2f{ RightBottom.x ,RightBottom.y + 2.5f }))
+            {
+                Bounce(0);
+                CalcForces(RightTop, RightBottom);
+                collisionCounter++;
+            }
+            break;
+        case Block::BlockType::lucky:
+            if (IsCloseToLine(pos, Point2f{ LeftTop.x + 1,LeftTop.y }, Point2f{ RightTop.x - 1,RightTop.y }))
+            {
+                Bounce(0);
+                CalcForces(LeftTop, RightTop);
+                collisionCounter++;
+            }
+            if (IsCloseToLine(pos, Point2f{ LeftBottom.x + 1,LeftBottom.y }, Point2f{ RightBottom.x - 1,RightBottom.y }))
+            {
+                Bounce(0.5f);
+                CalcForces(LeftBottom, RightBottom);
+                collisionCounter++;
+                blocks[i]->SetIsHit(true);
+            }
+            if (IsCloseToLine(pos, Point2f{ LeftTop.x,LeftTop.y - 2.5f }, Point2f{ LeftBottom.x,LeftBottom.y + 2.5f }))
+            {
+                Bounce(0);
+                CalcForces(LeftTop, LeftBottom);
+                collisionCounter++;
+            }
+            if (IsCloseToLine(pos, Point2f{ RightTop.x,RightTop.y - 2.5f }, Point2f{ RightBottom.x ,RightBottom.y + 2.5f }))
+            {
+                Bounce(0);
+                CalcForces(RightTop, RightBottom);
+                collisionCounter++;
+            }
+            break;
+        case Block::BlockType::empty:
+            break;
+        default:
+            break;
+        }
+        if (m_vNormal.y < 0)
+        {
+            //std::cout << "blockground\n";
+            groundCollision = true;
+        }
+
     }
     //std::cout << "collisionCount: " << collisionCounter << std::endl;
     return groundCollision;
@@ -46,7 +155,6 @@ void Physics::UpdatePos(Point2f& pos, float elapsedSec)
     {
         m_Velocity += GetTotalForce() / m_Mass * elapsedSec;
         if(abs(m_Velocity.x) > maxSpeedX) m_Velocity.x = std::copysign(maxSpeedX, m_Velocity.x);
-        std::cout << m_Velocity << std::endl;
     }
     if (m_Velocity.SquaredLength() < 5)
     {
@@ -144,4 +252,9 @@ bool Physics::IsCloseToLine(const Point2f& pos, const Point2f& lineStart, const 
         return true;
     }
     else return false;
+}
+
+void Physics::Bounce(float bounceFactor)
+{
+    m_Velocity -= (1+bounceFactor) * (m_vNormal.DotProduct(m_Velocity) * m_vNormal);
 }

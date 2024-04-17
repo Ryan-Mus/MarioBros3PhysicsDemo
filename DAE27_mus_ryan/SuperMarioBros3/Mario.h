@@ -14,6 +14,7 @@ class Mario final
 		jumping,
 		running,
 		ducking,
+		sliding,
 		none,
 	};
 public:
@@ -24,12 +25,11 @@ public:
 
 
 	void Draw() ;
-	void Update(float elapsedSec, const Uint8* pStates);
+	void Update(float elapsedSec, const Uint8* pStates, const std::vector<Block*>& blocks);
 	
 	Point2f GetPos();
 private:
-	Point2f m_CenterPos;
-	Point2f m_PrevPos;
+	Point2f m_CenterPos;;
 	Vector2f m_PlayerForce;
 
 	Texture* m_pSpriteSheet;

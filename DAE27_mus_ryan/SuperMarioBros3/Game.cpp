@@ -56,7 +56,7 @@ void Game::Cleanup( )
 void Game::Update( float elapsedSec )
 {
 	const Uint8 *pStates = SDL_GetKeyboardState( nullptr );
-	m_pPlayer->Update(elapsedSec,  pStates);
+	m_pPlayer->Update(elapsedSec,  pStates, m_pBlocks);
 	for (Block* blocks : m_pBlocks)
 	{
 		blocks->Update(elapsedSec);
