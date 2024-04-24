@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "Game.h"
 #include "utils.h"
+#include "Goomba.h"
 
 Game::Game( const Window& window ) 
 	:BaseGame{ window }
@@ -18,7 +19,7 @@ void Game::Initialize( )
 	m_pMapTexture = new Texture{ "Stage 1-2.png" };
 	m_pCamera = new Camera{GetViewPort().width,GetViewPort().height};
 	SVGParser::GetVerticesFromSvgFile("Stage 1-2.svg", m_MapVertices);
-	m_pPlayer = new Mario{ nullptr,Point2f{20.f,500.f},m_MapVertices };
+	m_pPlayer = new Mario{Point2f{20.f,500.f},m_MapVertices };
 
 	float mapHeight{ m_pMapTexture->GetHeight() };
 	m_pBlocks.reserve(40);
@@ -40,6 +41,9 @@ void Game::Initialize( )
 	m_pBlocks.push_back(new Block{ Block::BlockType::note,Point2f{1856.f,mapHeight - 320.f} });
 	m_pBlocks.push_back(new Block{ Block::BlockType::note,Point2f{1904.f,mapHeight - 304.f} });
 	m_pBlocks.push_back(new Block{ Block::BlockType::lucky,Point2f{2128.f,mapHeight - 352.f} });
+
+	m_pEnemies.reserve(40);
+	m_pEnemies.push_back(new Goomba{ Point2f{20.f,550.f},Vector2f{40.f,0.f} });
 }
 
 void Game::Cleanup( )
@@ -51,16 +55,29 @@ void Game::Cleanup( )
 	{
 		delete blocks;
 	}
+	for (Enemy* enemies : m_pEnemies)
+	{
+		delete enemies;
+	}
 }
 
 void Game::Update( float elapsedSec )
 {
 	const Uint8 *pStates = SDL_GetKeyboardState( nullptr );
-	m_pPlayer->Update(elapsedSec,  pStates, m_pBlocks);
+	m_pPlayer->Update(elapsedSec,  pStates, m_pBlocks,m_pEnemies);
 	for (Block* blocks : m_pBlocks)
 	{
 		blocks->Update(elapsedSec);
 	}
+	for (Enemy* enemies : m_pEnemies)
+	{
+		enemies->Update(elapsedSec);
+		if (enemies->GetEnemyType() == Enemy::EnemyType::Goomba)
+		{
+			static_cast<Goomba*>(enemies)->CalcMapCollision(m_MapVertices);
+		}
+	}
+	
 }
 
 void Game::Draw() const
@@ -78,6 +95,10 @@ void Game::Draw() const
 		for (Block* blocks : m_pBlocks)
 		{
 			blocks->Draw();
+		}
+		for (Enemy* enemies : m_pEnemies)
+		{
+			enemies->Draw();
 		}
 		m_pPlayer->Draw();
 		m_pCamera->Reset();

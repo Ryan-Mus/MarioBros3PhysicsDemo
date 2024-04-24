@@ -18,14 +18,16 @@ class Mario final
 		none,
 	};
 public:
-	Mario(Texture* spritesheet, const Point2f& startPos, const std::vector<std::vector<Point2f>>& Vertices);
+	Mario(const Point2f& startPos, const std::vector<std::vector<Point2f>>& Vertices);
 	~Mario();
 	Mario(const Mario& other) = delete;
+	Mario(Mario&& other) = delete;
 	Mario& operator=(const Mario& other) = delete;
+	Mario& operator=(Mario&& other) = delete;
 
 
 	void Draw() ;
-	void Update(float elapsedSec, const Uint8* pStates, const std::vector<Block*>& blocks);
+	void Update(float elapsedSec, const Uint8* pStates, const std::vector<Block*>& blocks, const std::vector<Enemy*>& Enemy);
 	
 	Point2f GetPos();
 private:
@@ -47,7 +49,7 @@ private:
 	SoundEffect* m_SoundJump;
 
 	void Animate(float elapsedSec);
-	void Move(const Uint8* pStates);
+	void HandlePlayerInput(const Uint8* pStates);
 	void UpdateState();
 	
 };

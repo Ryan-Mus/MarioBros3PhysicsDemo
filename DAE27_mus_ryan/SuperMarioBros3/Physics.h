@@ -2,12 +2,13 @@
 #include <vector>
 #include "vector2f.h"
 #include "Block.h"
+#include "Enemy.h"
 class Physics
 {
 public:
 	Physics(const std::vector<std::vector<Point2f>>& mapVertices);
 
-	bool CalcCollision(const Point2f& pos, const std::vector<Block*>& blocks);
+	bool CalcCollision(const Point2f& pos, const std::vector<Block*>& blocks, const std::vector<Enemy*>& enemies);
 	void UpdatePos(Point2f& pos, float elapsedSec);
 	void DrawVectors(const Point2f& pos) const;
 
@@ -24,6 +25,8 @@ private:
 	const float m_DynFriction;
 	const float m_BounceEnemy;
 	const float m_Mass;
+
+	int m_collisionCounter;
 	
 	Vector2f m_Velocity;
 
@@ -38,6 +41,8 @@ private:
 	void CalcForces(const Point2f& lineStart, const Point2f& lineEnd);
 	bool IsCloseToLine(const Point2f& pos, const Point2f& lineStart, const Point2f& lineEnd);
 	void Bounce(float bounceFactor);
+	bool HandleBlockCollision(const Point2f& pos, const std::vector<Block*>& blocks);
+	bool HandleEnemyCollision(const Point2f& pos, const std::vector<Enemy*>& enemies);
 	
 };
 

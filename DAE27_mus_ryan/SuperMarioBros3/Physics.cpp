@@ -2,14 +2,15 @@
 #include "Physics.h"
 #include "utils.h"
 #include <iostream>
+#include "Goomba.h"
 
 Physics::Physics(const std::vector<std::vector<Point2f>>& mapVertices):
-    m_MapVertices{mapVertices}, m_Mass{1},m_BounceEnemy{0.5f},m_DynFriction{0.4f},m_StatFriction{0.5f},
+    m_MapVertices{mapVertices}, m_Mass{1},m_BounceEnemy{0.5f},m_DynFriction{0.4f},m_StatFriction{0.5f},m_collisionCounter{},
     m_Radius{10},m_vFriction{},m_vGravity{0,-600}, m_vNormal{}, m_vPlayerInput{},m_vReactForce{},m_Velocity{}
 {
 }
 
-bool Physics::CalcCollision(const Point2f& pos, const std::vector<Block*>& blocks)
+bool Physics::CalcCollision(const Point2f& pos, const std::vector<Block*>& blocks, const std::vector<Enemy*>& enemies)
 {
     bool groundCollision{false};
     int collisionCounter{};
@@ -34,115 +35,9 @@ bool Physics::CalcCollision(const Point2f& pos, const std::vector<Block*>& block
             }
         }
     }
-    for (int i{}; i < blocks.size(); i++)
-    {
-        Block::BlockType blockType{ blocks[i]->GetType() };
-
-        Point2f LeftBottom{blocks[i]->GetLeftBottom()};
-        Point2f RightBottom{blocks[i]->GetLeftBottom().x+blocks[i]->GetScrRect().width,blocks[i]->GetLeftBottom().y};
-        Point2f LeftTop{ blocks[i]->GetLeftBottom().x,blocks[i]->GetLeftBottom().y + blocks[i]->GetScrRect().height };
-        Point2f RightTop{ blocks[i]->GetLeftBottom().x + blocks[i]->GetScrRect().width,blocks[i]->GetLeftBottom().y+ blocks[i]->GetScrRect().height};
-
-        m_vNormal = Vector2f{ 0,0 };
-        switch (blockType)
-        {
-            
-        case Block::BlockType::coin:
-            break;
-        case Block::BlockType::brick:
-            if (IsCloseToLine(pos, Point2f{ LeftTop.x+1,LeftTop.y }, Point2f{ RightTop.x-1,RightTop.y }))
-            {
-                Bounce(0);
-                CalcForces(LeftTop,RightTop);
-                collisionCounter++;
-                
-            }
-            if (IsCloseToLine(pos, Point2f{ LeftBottom.x + 1,LeftBottom.y }, Point2f{ RightBottom.x - 1,RightBottom.y }))
-            {
-                Bounce(0.5f);
-                CalcForces(LeftBottom, RightBottom);
-                collisionCounter++;
-                blocks[i]->SetIsHit(true);
-            }
-            if (IsCloseToLine(pos, Point2f{ LeftTop.x,LeftTop.y-2.5f }, Point2f{ LeftBottom.x,LeftBottom.y+2.5f }))
-            {
-                Bounce(0);
-                CalcForces(LeftTop, LeftBottom);
-                collisionCounter++;
-            }
-            if (IsCloseToLine(pos, Point2f{ RightTop.x,RightTop.y-2.5f }, Point2f{ RightBottom.x ,RightBottom.y+2.5f }))
-            {
-                Bounce(0);
-                CalcForces(RightTop, RightBottom);
-                collisionCounter++;
-            }
-            break;
-        case Block::BlockType::note:
-            if (IsCloseToLine(pos, Point2f{ LeftTop.x + 1,LeftTop.y }, Point2f{ RightTop.x - 1,RightTop.y }))
-            {
-                Bounce(0.9f);
-                CalcForces(LeftTop, RightTop);
-                collisionCounter++;
-            }
-            if (IsCloseToLine(pos, Point2f{ LeftBottom.x + 1,LeftBottom.y }, Point2f{ RightBottom.x - 1,RightBottom.y }))
-            {
-                Bounce(0.5f);
-                CalcForces(LeftBottom, RightBottom);
-                collisionCounter++;
-                blocks[i]->SetIsHit(true);
-            }
-            if (IsCloseToLine(pos, Point2f{ LeftTop.x,LeftTop.y - 2.5f }, Point2f{ LeftBottom.x,LeftBottom.y + 2.5f }))
-            {
-                Bounce(0);
-                CalcForces(LeftTop, LeftBottom);
-                collisionCounter++;
-            }
-            if (IsCloseToLine(pos, Point2f{ RightTop.x,RightTop.y - 2.5f }, Point2f{ RightBottom.x ,RightBottom.y + 2.5f }))
-            {
-                Bounce(0);
-                CalcForces(RightTop, RightBottom);
-                collisionCounter++;
-            }
-            break;
-        case Block::BlockType::lucky:
-            if (IsCloseToLine(pos, Point2f{ LeftTop.x + 1,LeftTop.y }, Point2f{ RightTop.x - 1,RightTop.y }))
-            {
-                Bounce(0);
-                CalcForces(LeftTop, RightTop);
-                collisionCounter++;
-            }
-            if (IsCloseToLine(pos, Point2f{ LeftBottom.x + 1,LeftBottom.y }, Point2f{ RightBottom.x - 1,RightBottom.y }))
-            {
-                Bounce(0.5f);
-                CalcForces(LeftBottom, RightBottom);
-                collisionCounter++;
-                blocks[i]->SetIsHit(true);
-            }
-            if (IsCloseToLine(pos, Point2f{ LeftTop.x,LeftTop.y - 2.5f }, Point2f{ LeftBottom.x,LeftBottom.y + 2.5f }))
-            {
-                Bounce(0);
-                CalcForces(LeftTop, LeftBottom);
-                collisionCounter++;
-            }
-            if (IsCloseToLine(pos, Point2f{ RightTop.x,RightTop.y - 2.5f }, Point2f{ RightBottom.x ,RightBottom.y + 2.5f }))
-            {
-                Bounce(0);
-                CalcForces(RightTop, RightBottom);
-                collisionCounter++;
-            }
-            break;
-        case Block::BlockType::empty:
-            break;
-        default:
-            break;
-        }
-        if (m_vNormal.y < 0)
-        {
-            //std::cout << "blockground\n";
-            groundCollision = true;
-        }
-
-    }
+    groundCollision = groundCollision or HandleBlockCollision(pos, blocks);
+    HandleEnemyCollision(pos, enemies);
+      
     //std::cout << "collisionCount: " << collisionCounter << std::endl;
     return groundCollision;
 }
@@ -257,4 +152,166 @@ bool Physics::IsCloseToLine(const Point2f& pos, const Point2f& lineStart, const 
 void Physics::Bounce(float bounceFactor)
 {
     m_Velocity -= (1+bounceFactor) * (m_vNormal.DotProduct(m_Velocity) * m_vNormal);
+}
+
+bool Physics::HandleBlockCollision(const Point2f& pos, const std::vector<Block*>& blocks)
+{
+    bool groundCollision{};
+    for (int i{}; i < blocks.size(); i++)
+    {
+        Block::BlockType blockType{ blocks[i]->GetType() };
+
+        Point2f LeftBottom{ blocks[i]->GetLeftBottom() };
+        Point2f RightBottom{ blocks[i]->GetLeftBottom().x + blocks[i]->GetScrRect().width,blocks[i]->GetLeftBottom().y };
+        Point2f LeftTop{ blocks[i]->GetLeftBottom().x,blocks[i]->GetLeftBottom().y + blocks[i]->GetScrRect().height };
+        Point2f RightTop{ blocks[i]->GetLeftBottom().x + blocks[i]->GetScrRect().width,blocks[i]->GetLeftBottom().y + blocks[i]->GetScrRect().height };
+
+        m_vNormal = Vector2f{ 0,0 };
+        switch (blockType)
+        {
+
+        case Block::BlockType::coin:
+            break;
+        case Block::BlockType::brick:
+            if (IsCloseToLine(pos, Point2f{ LeftTop.x + 1,LeftTop.y }, Point2f{ RightTop.x - 1,RightTop.y })) //top
+            {
+                Bounce(0);
+                CalcForces(LeftTop, RightTop);
+                m_collisionCounter++;
+
+            }
+            if (IsCloseToLine(pos, Point2f{ LeftBottom.x + 1,LeftBottom.y }, Point2f{ RightBottom.x - 1,RightBottom.y }))//bottom
+            {
+                Bounce(0.5f);
+                CalcForces(LeftBottom, RightBottom);
+                m_collisionCounter++;
+                blocks[i]->SetIsHit(true);
+            }
+            if (IsCloseToLine(pos, Point2f{ LeftTop.x,LeftTop.y - 2.5f }, Point2f{ LeftBottom.x,LeftBottom.y + 2.5f }))//left
+            {
+                Bounce(0);
+                CalcForces(LeftTop, LeftBottom);
+                m_collisionCounter++;
+            }
+            if (IsCloseToLine(pos, Point2f{ RightTop.x,RightTop.y - 2.5f }, Point2f{ RightBottom.x ,RightBottom.y + 2.5f }))//right
+            {
+                Bounce(0);
+                CalcForces(RightTop, RightBottom);
+                m_collisionCounter++;
+            }
+            break;
+        case Block::BlockType::note:
+            if (IsCloseToLine(pos, Point2f{ LeftTop.x + 1,LeftTop.y }, Point2f{ RightTop.x - 1,RightTop.y }))//top
+            {
+                Bounce(0.9f);
+                CalcForces(LeftTop, RightTop);
+                m_collisionCounter++;
+            }
+            if (IsCloseToLine(pos, Point2f{ LeftBottom.x + 1,LeftBottom.y }, Point2f{ RightBottom.x - 1,RightBottom.y }))//bottom
+            {
+                Bounce(0.5f);
+                CalcForces(LeftBottom, RightBottom);
+                m_collisionCounter++;
+                blocks[i]->SetIsHit(true);
+            }
+            if (IsCloseToLine(pos, Point2f{ LeftTop.x,LeftTop.y - 2.5f }, Point2f{ LeftBottom.x,LeftBottom.y + 2.5f }))//left
+            {
+                Bounce(0);
+                CalcForces(LeftTop, LeftBottom);
+                m_collisionCounter++;
+            }
+            if (IsCloseToLine(pos, Point2f{ RightTop.x,RightTop.y - 2.5f }, Point2f{ RightBottom.x ,RightBottom.y + 2.5f }))//right
+            {
+                Bounce(0);
+                CalcForces(RightTop, RightBottom);
+                m_collisionCounter++;
+            }
+            break;
+        case Block::BlockType::lucky:
+            if (IsCloseToLine(pos, Point2f{ LeftTop.x + 1,LeftTop.y }, Point2f{ RightTop.x - 1,RightTop.y }))//top
+            {
+                Bounce(0);
+                CalcForces(LeftTop, RightTop);
+                m_collisionCounter++;
+            }
+            if (IsCloseToLine(pos, Point2f{ LeftBottom.x + 1,LeftBottom.y }, Point2f{ RightBottom.x - 1,RightBottom.y }))//bottom
+            {
+                Bounce(0.5f);
+                CalcForces(LeftBottom, RightBottom);
+                m_collisionCounter++;
+                blocks[i]->SetIsHit(true);
+            }
+            if (IsCloseToLine(pos, Point2f{ LeftTop.x,LeftTop.y - 2.5f }, Point2f{ LeftBottom.x,LeftBottom.y + 2.5f }))//left
+            {
+                Bounce(0);
+                CalcForces(LeftTop, LeftBottom);
+                m_collisionCounter++;
+            }
+            if (IsCloseToLine(pos, Point2f{ RightTop.x,RightTop.y - 2.5f }, Point2f{ RightBottom.x ,RightBottom.y + 2.5f }))//right
+            {
+                Bounce(0);
+                CalcForces(RightTop, RightBottom);
+                m_collisionCounter++;
+            }
+            break;
+        case Block::BlockType::empty:
+            break;
+        default:
+            break;
+        }
+        if (m_vNormal.y < 0)
+        {
+            //std::cout << "blockground\n";
+            groundCollision = true;
+        }
+    }
+    return groundCollision;
+}
+
+bool Physics::HandleEnemyCollision(const Point2f& pos, const std::vector<Enemy*>& Enemies)
+{
+    for (Enemy* enemies : Enemies)
+    {
+        Enemy::EnemyType enemyType{ enemies->GetEnemyType()};
+        
+        Point2f LeftBottom{ enemies->GetCollisionBox().left,enemies->GetCollisionBox().bottom};
+        Point2f RightBottom{ enemies->GetCollisionBox().left+enemies->GetCollisionBox().width,enemies->GetCollisionBox().bottom};
+        Point2f LeftTop{ enemies->GetCollisionBox().left,enemies->GetCollisionBox().bottom+enemies->GetCollisionBox().height};
+        Point2f RightTop{ enemies->GetCollisionBox().left + enemies->GetCollisionBox().width,enemies->GetCollisionBox().bottom+enemies->GetCollisionBox().height };
+        switch (enemyType)
+        {
+        case Enemy::EnemyType::Goomba:
+            if (IsCloseToLine(pos, Point2f{ LeftBottom.x + 1,LeftBottom.y }, Point2f{ RightBottom.x - 1,RightBottom.y }))//bottom
+            {
+                m_collisionCounter++;
+                //std::cout << "you got hit\n";
+              
+            }
+            else if (IsCloseToLine(pos, Point2f{ LeftTop.x,LeftTop.y - 2.5f }, Point2f{ LeftBottom.x,LeftBottom.y + 2.5f }))//left
+            {
+                m_collisionCounter++;
+                //std::cout << "you got hit\n";
+            }
+            else if (IsCloseToLine(pos, Point2f{ RightTop.x,RightTop.y - 2.5f }, Point2f{ RightBottom.x ,RightBottom.y + 2.5f }))//right
+            {
+                m_collisionCounter++;
+                //std::cout << "you got hit\n";
+            }
+            else if (IsCloseToLine(pos, Point2f{ LeftTop.x + 1,LeftTop.y }, Point2f{ RightTop.x - 1,RightTop.y })) //top
+            {
+                Bounce(0.7f);
+                static_cast<Goomba*>(enemies)->Die();
+                m_collisionCounter++;
+                //std::cout << "Goomba killed\n";
+            }
+            break;
+        case Enemy::EnemyType::Paragoomba:
+            break;
+        case Enemy::EnemyType::Piranha:
+            break;
+        default:
+            break;
+        }
+    }
+    return false;
 }

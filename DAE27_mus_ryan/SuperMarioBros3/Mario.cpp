@@ -2,7 +2,7 @@
 #include "Mario.h"
 #include <iostream>
 
-Mario::Mario(Texture* spritesheet, const Point2f& startPos, const std::vector<std::vector<Point2f>>& Vertices):
+Mario::Mario(const Point2f& startPos, const std::vector<std::vector<Point2f>>& Vertices):
 	m_PlayerForce{}, m_CenterPos{ startPos }, m_IsRight{}, m_IsGrounded{ false }, m_FrameNr{},
 	m_SrcRectSprite{}, m_AccSec{}, m_MarioState{MarioState::none}, m_Physics{Vertices}
 {
@@ -45,12 +45,12 @@ void Mario::Draw()
 	glPopMatrix();
 }
 
-void Mario::Update(float elapsedSec,  const Uint8* pStates, const std::vector<Block*>& blocks)
+void Mario::Update(float elapsedSec,  const Uint8* pStates, const std::vector<Block*>& blocks, const std::vector<Enemy*>& enemies)
 {
-	Move(pStates);
+	HandlePlayerInput(pStates);
 	UpdateState();
 	Animate(elapsedSec);
-	m_IsGrounded = m_Physics.CalcCollision(m_CenterPos,blocks);
+	m_IsGrounded = m_Physics.CalcCollision(m_CenterPos,blocks,enemies);
 	m_Physics.UpdatePos(m_CenterPos, elapsedSec);
 }
 
@@ -103,7 +103,7 @@ void Mario::Animate(float elapsedSec)
 
 
 
-void Mario::Move(const Uint8* pStates)
+void Mario::HandlePlayerInput(const Uint8* pStates)
 {
 	if (pStates[SDL_SCANCODE_RIGHT] or pStates[SDL_SCANCODE_D])
 	{

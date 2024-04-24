@@ -16,6 +16,8 @@ public:
 	~Block();
 	Block(const Block& other) = delete;
 	Block& operator=(const Block& other) = delete;
+	Block(Block&& other) = delete;
+	Block& operator=(Block&& other) = delete;
 
 	void Draw() const;
 	void Update(float elapsedSec);
