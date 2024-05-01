@@ -6,7 +6,7 @@
 class Physics
 {
 public:
-	Physics(const std::vector<std::vector<Point2f>>& mapVertices);
+	explicit Physics(const std::vector<std::vector<Point2f>>& mapVertices);
 
 	bool CalcCollision(const Point2f& pos, const std::vector<Block*>& blocks, const std::vector<Enemy*>& enemies);
 	void UpdatePos(Point2f& pos, float elapsedSec);
@@ -43,6 +43,5 @@ private:
 	void Bounce(float bounceFactor);
 	bool HandleBlockCollision(const Point2f& pos, const std::vector<Block*>& blocks);
 	bool HandleEnemyCollision(const Point2f& pos, const std::vector<Enemy*>& enemies);
-	
 };
 

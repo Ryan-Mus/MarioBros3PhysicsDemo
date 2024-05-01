@@ -5,7 +5,7 @@
 Texture* Enemy::m_pSpriteSheet{ nullptr };
 int Enemy::m_InstanceCounter{ 0 };
 
-Enemy::Enemy(EnemyType enemyType, const Point2f& pos) :m_Pos{ pos }, m_ScrRect{}, m_EnemyType{enemyType}
+Enemy::Enemy(EnemyType enemyType, const Point2f& pos) :m_Pos{ pos }, m_ScrRect{}, m_EnemyType{enemyType}, m_IsPauzed{true}
 {
 	
 	if (m_InstanceCounter == 0)
@@ -17,7 +17,6 @@ Enemy::Enemy(EnemyType enemyType, const Point2f& pos) :m_Pos{ pos }, m_ScrRect{}
 
 Enemy::~Enemy()
 {
-
 	m_InstanceCounter--;
 	if (m_InstanceCounter == 0)
 	{
@@ -37,4 +36,9 @@ Enemy::EnemyType Enemy::GetEnemyType() const
 Rectf Enemy::GetCollisionBox() const
 {
 	return Rectf(m_Pos.x, m_Pos.y, m_ScrRect.width, m_ScrRect.height);
+}
+
+void Enemy::SetPauze(bool isPauzed)
+{
+	m_IsPauzed = isPauzed;
 }

@@ -4,7 +4,7 @@
 #include <iostream>
 
 Goomba::Goomba(const Point2f& pos, const Vector2f& velocity): Enemy(EnemyType::Goomba,pos), m_Velocity{velocity},m_Frame{}
-,m_AccSec{},m_IsAlive{true},m_IsPauzed{false}
+,m_AccSec{},m_IsAlive{true}
 {
 	m_ScrRect = Rectf{0.f,0.f,16.f,16.f};
 }

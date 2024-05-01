@@ -2,6 +2,7 @@
 #include "Game.h"
 #include "utils.h"
 #include "Goomba.h"
+#include "Piranha.h"
 
 Game::Game( const Window& window ) 
 	:BaseGame{ window }
@@ -44,6 +45,7 @@ void Game::Initialize( )
 
 	m_pEnemies.reserve(40);
 	m_pEnemies.push_back(new Goomba{ Point2f{20.f,550.f},Vector2f{40.f,0.f} });
+	m_pEnemies.push_back(new Piranha{ Point2f{40.f,550.f} });
 }
 
 void Game::Cleanup( )
@@ -75,6 +77,10 @@ void Game::Update( float elapsedSec )
 		if (enemies->GetEnemyType() == Enemy::EnemyType::Goomba)
 		{
 			static_cast<Goomba*>(enemies)->CalcMapCollision(m_MapVertices);
+		}
+		if (enemies->GetEnemyType() == Enemy::EnemyType::Piranha)
+		{
+			static_cast<Piranha*>(enemies)->Aim(m_pPlayer->GetPos());
 		}
 	}
 	

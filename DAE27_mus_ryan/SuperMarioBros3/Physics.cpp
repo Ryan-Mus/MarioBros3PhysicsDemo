@@ -278,6 +278,10 @@ bool Physics::HandleEnemyCollision(const Point2f& pos, const std::vector<Enemy*>
         Point2f RightBottom{ enemies->GetCollisionBox().left+enemies->GetCollisionBox().width,enemies->GetCollisionBox().bottom};
         Point2f LeftTop{ enemies->GetCollisionBox().left,enemies->GetCollisionBox().bottom+enemies->GetCollisionBox().height};
         Point2f RightTop{ enemies->GetCollisionBox().left + enemies->GetCollisionBox().width,enemies->GetCollisionBox().bottom+enemies->GetCollisionBox().height };
+
+        if (utils::GetDistance(LeftBottom, pos) < 300) enemies->SetPauze(false);
+        else enemies->SetPauze(true);
+
         switch (enemyType)
         {
         case Enemy::EnemyType::Goomba:
@@ -287,17 +291,17 @@ bool Physics::HandleEnemyCollision(const Point2f& pos, const std::vector<Enemy*>
                 //std::cout << "you got hit\n";
               
             }
-            else if (IsCloseToLine(pos, Point2f{ LeftTop.x,LeftTop.y - 2.5f }, Point2f{ LeftBottom.x,LeftBottom.y + 2.5f }))//left
+            else if (IsCloseToLine(pos, Point2f{ LeftTop.x,LeftTop.y - 2.5f }, Point2f{ LeftBottom.x,LeftBottom.y}))//left
             {
                 m_collisionCounter++;
                 //std::cout << "you got hit\n";
             }
-            else if (IsCloseToLine(pos, Point2f{ RightTop.x,RightTop.y - 2.5f }, Point2f{ RightBottom.x ,RightBottom.y + 2.5f }))//right
+            else if (IsCloseToLine(pos, Point2f{ RightTop.x,RightTop.y - 2.5f }, Point2f{ RightBottom.x ,RightBottom.y}))//right
             {
                 m_collisionCounter++;
                 //std::cout << "you got hit\n";
             }
-            else if (IsCloseToLine(pos, Point2f{ LeftTop.x + 1,LeftTop.y }, Point2f{ RightTop.x - 1,RightTop.y })) //top
+            else if (IsCloseToLine(pos, Point2f{ LeftTop.x,LeftTop.y }, Point2f{ RightTop.x,RightTop.y })) //top
             {
                 Bounce(0.7f);
                 static_cast<Goomba*>(enemies)->Die();

@@ -18,13 +18,12 @@ class Mario final
 		none,
 	};
 public:
-	Mario(const Point2f& startPos, const std::vector<std::vector<Point2f>>& Vertices);
+	explicit Mario(const Point2f& startPos, const std::vector<std::vector<Point2f>>& Vertices);
 	~Mario();
-	Mario(const Mario& other) = delete;
-	Mario(Mario&& other) = delete;
+	explicit Mario(const Mario& other) = delete;
+	explicit Mario(Mario&& other) = delete;
 	Mario& operator=(const Mario& other) = delete;
 	Mario& operator=(Mario&& other) = delete;
-
 
 	void Draw() ;
 	void Update(float elapsedSec, const Uint8* pStates, const std::vector<Block*>& blocks, const std::vector<Enemy*>& Enemy);
@@ -51,6 +50,5 @@ private:
 	void Animate(float elapsedSec);
 	void HandlePlayerInput(const Uint8* pStates);
 	void UpdateState();
-	
 };
 

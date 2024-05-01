@@ -11,12 +11,12 @@ public:
 		lucky,
 		empty,
 	};
-	Block(const BlockType& blockType, const Point2f& pos);
+	explicit Block(const BlockType& blockType, const Point2f& pos);
 
 	~Block();
-	Block(const Block& other) = delete;
+	explicit Block(const Block& other) = delete;
 	Block& operator=(const Block& other) = delete;
-	Block(Block&& other) = delete;
+	explicit Block(Block&& other) = delete;
 	Block& operator=(Block&& other) = delete;
 
 	void Draw() const;
