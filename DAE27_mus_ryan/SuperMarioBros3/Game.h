@@ -7,6 +7,7 @@
 #include "Mario.h"
 #include "Block.h"
 #include "Enemy.h"
+#include "TextureManager.h"
 class Game : public BaseGame
 {
 public:
@@ -35,8 +36,10 @@ private:
 	Texture* m_pMapTexture;
 	Camera* m_pCamera;
 	Mario* m_pPlayer;
+	TextureManager* m_pTextureManager;
 	// FUNCTIONS
 	void Initialize();
+	void InitTextures();
 	void Cleanup( );
 	void ClearBackground( ) const;
 };

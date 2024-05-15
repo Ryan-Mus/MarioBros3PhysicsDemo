@@ -2,27 +2,13 @@
 #include "Block.h"
 
 Texture* Block::m_pSpriteSheet{ nullptr };
-int Block::m_InstanceCounter{ 0 };
+
 
 Block::Block(const BlockType& blockType, const Point2f& pos): m_BlockType{blockType},m_LeftBottom{pos}
 ,m_ScrRect{},m_CumSec{},m_NrFrames{},m_Frame{},m_IsHit{}
 {
-	if (m_InstanceCounter == 0)
-	{
-		m_pSpriteSheet = new Texture{ "Stage Tiles.png" };
-	}
-	m_InstanceCounter++;
 }
 
-Block::~Block()
-{
-	m_InstanceCounter--;
-	if (m_InstanceCounter == 0)
-	{
-		delete m_pSpriteSheet;
-		m_pSpriteSheet = nullptr;
-	}
-}
 
 void Block::Draw() const
 {
@@ -42,6 +28,11 @@ void Block::SetIsHit(bool isHit)
 void Block::ChangeType(const BlockType& newBlockType)
 {
 	m_BlockType = newBlockType;
+}
+
+void Block::SetTexture(Texture* spriteSheet)
+{
+	Block::m_pSpriteSheet = spriteSheet;
 }
 
 Block::BlockType Block::GetType() const

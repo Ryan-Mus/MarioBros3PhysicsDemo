@@ -2,21 +2,10 @@
 #include "Mario.h"
 #include <iostream>
 
-Mario::Mario(const Point2f& startPos, const std::vector<std::vector<Point2f>>& Vertices):
+Mario::Mario(const Point2f& startPos, const std::vector<std::vector<Point2f>>& Vertices, Texture* spritesheet):
 	m_PlayerForce{}, m_CenterPos{ startPos }, m_IsRight{}, m_IsGrounded{ false }, m_FrameNr{},
-	m_SrcRectSprite{}, m_AccSec{}, m_MarioState{MarioState::none}, m_Physics{Vertices}
+	m_SrcRectSprite{}, m_AccSec{}, m_MarioState{MarioState::none}, m_Physics{Vertices},m_pSpriteSheet{spritesheet}
 {
-	m_pSpriteSheet = new Texture{ "Mario&LuigiSpritesheet.png" };
-	m_SoundJump = new SoundEffect{ "Sounds/jump.wav" };
-	m_SoundJump->SetVolume(50);
-}
-
-Mario::~Mario()
-{
-	delete m_pSpriteSheet;
-	m_pSpriteSheet = nullptr;
-	delete m_SoundJump;
-	m_SoundJump = nullptr;
 }
 
 void Mario::Draw() 
@@ -47,7 +36,7 @@ void Mario::Draw()
 
 void Mario::Update(float elapsedSec,  const Uint8* pStates, const std::vector<Block*>& blocks, const std::vector<Enemy*>& enemies)
 {
-	HandlePlayerInput(pStates);
+	HandlePlayerInput(pStates,elapsedSec);
 	UpdateState();
 	Animate(elapsedSec);
 	m_IsGrounded = m_Physics.CalcCollision(m_CenterPos,blocks,enemies);
@@ -103,7 +92,7 @@ void Mario::Animate(float elapsedSec)
 
 
 
-void Mario::HandlePlayerInput(const Uint8* pStates)
+void Mario::HandlePlayerInput(const Uint8* pStates, float elapsedSec)
 {
 	if (pStates[SDL_SCANCODE_RIGHT] or pStates[SDL_SCANCODE_D])
 	{
@@ -130,9 +119,14 @@ void Mario::HandlePlayerInput(const Uint8* pStates)
 	if ((pStates[SDL_SCANCODE_UP] or pStates[SDL_SCANCODE_W] or pStates[SDL_SCANCODE_SPACE]) and m_IsGrounded)
 	{
 		m_CenterPos.y++;
-		m_Physics.SetPlayerSpeed(Vector2f{ m_Physics.GetPlayerSpeed().x,350.f});
+		m_Physics.SetPlayerSpeed(Vector2f{ m_Physics.GetPlayerSpeed().x,100.f});
+		
 		m_IsGrounded = false;
-		m_SoundJump->Play(false);
+	}
+	
+	else
+	{
+		m_PlayerForce.y = 0.f;
 	}
 	if (pStates[SDL_SCANCODE_R])
 	{
@@ -157,8 +151,8 @@ void Mario::UpdateState()
 		else if (m_Physics.GetPlayerSpeed().x == 0)m_MarioState = MarioState::none;
 		else m_MarioState = MarioState::running;
 	}
-	if (m_Physics.GetPlayerSpeed().x < 1)m_IsRight = false;
-	if (m_Physics.GetPlayerSpeed().x > 1)m_IsRight = true;
+	if (m_Physics.GetPlayerSpeed().x < 0)m_IsRight = false;
+	if (m_Physics.GetPlayerSpeed().x > 0)m_IsRight = true;
 }
 
 Point2f Mario::GetPos()

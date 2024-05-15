@@ -3,7 +3,8 @@
 #include "utils.h"
 #include "Goomba.h"
 #include "Piranha.h"
-
+#include "Paragoomba.h"
+#include "TextureManager.h"
 Game::Game( const Window& window ) 
 	:BaseGame{ window }
 {
@@ -17,15 +18,18 @@ Game::~Game( )
 
 void Game::Initialize( )
 {
-	m_pMapTexture = new Texture{ "Stage 1-2.png" };
+	InitTextures();
+	
 	m_pCamera = new Camera{GetViewPort().width,GetViewPort().height};
 	SVGParser::GetVerticesFromSvgFile("Stage 1-2.svg", m_MapVertices);
-	m_pPlayer = new Mario{Point2f{20.f,500.f},m_MapVertices };
+	m_pPlayer = new Mario{Point2f{20.f,500.f},m_MapVertices , m_pTextureManager->GetTexture(SpriteSheet::mario)};
 
 	float mapHeight{ m_pMapTexture->GetHeight() };
+	
 	m_pBlocks.reserve(40);
-
+	
 	m_pBlocks.push_back(new Block{ Block::BlockType::lucky,Point2f{576.f,mapHeight - 352.f}});
+
 	m_pBlocks.push_back(new Block{ Block::BlockType::coin,Point2f{1056.f,mapHeight - 303.f} });
 	m_pBlocks.push_back(new Block{ Block::BlockType::coin,Point2f{1072.f,mapHeight - 303.f} });
 	m_pBlocks.push_back(new Block{ Block::BlockType::coin,Point2f{1088.f,mapHeight - 352.f} });
@@ -43,9 +47,23 @@ void Game::Initialize( )
 	m_pBlocks.push_back(new Block{ Block::BlockType::note,Point2f{1904.f,mapHeight - 304.f} });
 	m_pBlocks.push_back(new Block{ Block::BlockType::lucky,Point2f{2128.f,mapHeight - 352.f} });
 
+	
 	m_pEnemies.reserve(40);
 	m_pEnemies.push_back(new Goomba{ Point2f{20.f,550.f},Vector2f{40.f,0.f} });
 	m_pEnemies.push_back(new Piranha{ Point2f{40.f,550.f} });
+	m_pEnemies.push_back(new Paragoomba{ Point2f{30.f,550.f},Vector2f{50.f,0.f} });
+}
+
+void Game::InitTextures()
+{
+	m_pTextureManager = new TextureManager{};
+	m_pMapTexture = new Texture{ "Stage 1-2.png" };
+	Block block{Block::BlockType::coin,Point2f{}};
+	block.SetTexture(m_pTextureManager->GetTexture(SpriteSheet::blocks));
+	Goomba enemy{ Point2f{},Vector2f{}};
+	enemy.SetTexture(m_pTextureManager->GetTexture(SpriteSheet::enemies));
+	Fireball fireball{ Point2f{} };
+	fireball.SetTexture(m_pTextureManager->GetTexture(SpriteSheet::fireball));
 }
 
 void Game::Cleanup( )
@@ -61,6 +79,7 @@ void Game::Cleanup( )
 	{
 		delete enemies;
 	}
+	delete m_pTextureManager;
 }
 
 void Game::Update( float elapsedSec )
@@ -81,6 +100,10 @@ void Game::Update( float elapsedSec )
 		if (enemies->GetEnemyType() == Enemy::EnemyType::Piranha)
 		{
 			static_cast<Piranha*>(enemies)->Aim(m_pPlayer->GetPos());
+		}
+		if (enemies->GetEnemyType() == Enemy::EnemyType::Paragoomba)
+		{
+			static_cast<Paragoomba*>(enemies)->CalcMapCollision(m_MapVertices);
 		}
 	}
 	

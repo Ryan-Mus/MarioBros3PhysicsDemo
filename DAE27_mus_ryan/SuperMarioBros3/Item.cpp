@@ -24,22 +24,6 @@ Item::Item(const ItemType& itemType, const Point2f& pos) : m_ItemType{ itemType 
 	default:
 		break;
 	}
-
-	if (Item::m_InstancesCounter == 0)
-	{
-		m_pSpriteSheet = new Texture{ "Items.png" };
-	}
-	m_InstancesCounter++;
-}
-
-Item::~Item()
-{
-	m_InstancesCounter--;
-	if (m_InstancesCounter == 0)
-	{
-		delete m_pSpriteSheet;
-		m_pSpriteSheet = nullptr;
-	}
 }
 
 void Item::Draw() const

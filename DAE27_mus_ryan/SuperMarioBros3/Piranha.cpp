@@ -30,7 +30,7 @@ void Piranha::Aim(const Point2f& targetPos)
 
 void Piranha::Draw() const
 {
-	Point2f CenterPos{m_Pos.x+m_ScrRect.width/2,m_Pos.y + m_ScrRect.height / 2 };
+	Point2f CenterPos{m_Pos.x+m_ScrRect.width/2,m_Pos.y + m_ScrRect.height / 2 +1};
 	m_bullet.Draw();
 	glPushMatrix();
 	if (!m_IsAimingRight)

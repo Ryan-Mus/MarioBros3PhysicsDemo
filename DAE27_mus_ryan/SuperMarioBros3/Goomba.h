@@ -11,11 +11,11 @@ public:
 	void CalcMapCollision( std::vector<std::vector<Point2f>>& vertices);
 	void Die();
 	Rectf GetCollisionBox()const override;
-private:
+protected:
 	Vector2f m_Velocity;
 	int m_Frame;
 	float m_AccSec;
-	bool m_IsAlive;
+	Rectf m_StartFrame;
 	void Animate(float elapsedSec);
 };
 

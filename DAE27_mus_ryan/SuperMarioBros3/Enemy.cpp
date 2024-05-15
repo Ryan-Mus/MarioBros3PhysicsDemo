@@ -3,26 +3,9 @@
 #include <iostream>
 
 Texture* Enemy::m_pSpriteSheet{ nullptr };
-int Enemy::m_InstanceCounter{ 0 };
 
-Enemy::Enemy(EnemyType enemyType, const Point2f& pos) :m_Pos{ pos }, m_ScrRect{}, m_EnemyType{enemyType}, m_IsPauzed{true}
+Enemy::Enemy(EnemyType enemyType, const Point2f& pos) :m_Pos{ pos }, m_ScrRect{}, m_EnemyType{enemyType}, m_IsPauzed{true},m_IsAlive{true}
 {
-	
-	if (m_InstanceCounter == 0)
-	{
-		m_pSpriteSheet = new Texture{ "Enemies.png" };
-	}
-	m_InstanceCounter++;
-}
-
-Enemy::~Enemy()
-{
-	m_InstanceCounter--;
-	if (m_InstanceCounter == 0)
-	{
-		delete m_pSpriteSheet;
-		m_pSpriteSheet = nullptr;
-	}
 }
 
 void Enemy::Draw() const
@@ -41,4 +24,14 @@ Rectf Enemy::GetCollisionBox() const
 void Enemy::SetPauze(bool isPauzed)
 {
 	m_IsPauzed = isPauzed;
+}
+
+void Enemy::SetTexture(Texture* spritesheet)
+{
+	m_pSpriteSheet = spritesheet;
+}
+
+bool Enemy::IsAlive()
+{
+	return m_IsAlive;
 }

@@ -15,7 +15,6 @@ public:
 	void SetPlayerInput(const Vector2f& playerForce);
 	Vector2f GetPlayerSpeed() const;
 	void SetPlayerSpeed(const Vector2f& velocity);
-	
 
 private:
 	std::vector<std::vector<Point2f>> m_MapVertices;
@@ -26,7 +25,7 @@ private:
 	const float m_BounceEnemy;
 	const float m_Mass;
 
-	int m_collisionCounter;
+	int m_CollisionCounter;
 	
 	Vector2f m_Velocity;
 
@@ -40,6 +39,8 @@ private:
 	Vector2f GetTotalForce() const;
 	void CalcForces(const Point2f& lineStart, const Point2f& lineEnd);
 	bool IsCloseToLine(const Point2f& pos, const Point2f& lineStart, const Point2f& lineEnd);
+	bool IsCloseToLine(const Point2f& pos, const Point2f& lineStart, const Point2f& lineEnd, float distance);
+	
 	void Bounce(float bounceFactor);
 	bool HandleBlockCollision(const Point2f& pos, const std::vector<Block*>& blocks);
 	bool HandleEnemyCollision(const Point2f& pos, const std::vector<Enemy*>& enemies);

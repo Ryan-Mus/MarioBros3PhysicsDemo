@@ -12,10 +12,6 @@ public:
 	};
 	Item(const ItemType& itemType,const Point2f& pos);
 
-	~Item();
-	Item(const Item& other) = delete;
-	Item& operator=(const Item& other) = delete;
-
 	void Draw() const;
 	bool PickUp(const Point2f& playerPos);
 private:
