@@ -37,10 +37,11 @@ void Mario::Draw()
 void Mario::Update(float elapsedSec,  const Uint8* pStates, const std::vector<Block*>& blocks, const std::vector<Enemy*>& enemies)
 {
 	HandlePlayerInput(pStates,elapsedSec);
-	UpdateState();
+	UpdateState(blocks);
 	Animate(elapsedSec);
 	m_IsGrounded = m_Physics.CalcCollision(m_CenterPos,blocks,enemies);
 	m_Physics.UpdatePos(m_CenterPos, elapsedSec);
+
 }
 
 void Mario::Animate(float elapsedSec)
@@ -116,18 +117,31 @@ void Mario::HandlePlayerInput(const Uint8* pStates, float elapsedSec)
 		m_MarioState = MarioState::none;
 	}
 
-	if ((pStates[SDL_SCANCODE_UP] or pStates[SDL_SCANCODE_W] or pStates[SDL_SCANCODE_SPACE]) and m_IsGrounded)
-	{
-		m_CenterPos.y++;
-		m_Physics.SetPlayerSpeed(Vector2f{ m_Physics.GetPlayerSpeed().x,100.f});
-		
-		m_IsGrounded = false;
+	if ((pStates[SDL_SCANCODE_UP] or pStates[SDL_SCANCODE_W] or pStates[SDL_SCANCODE_SPACE]))
+	{ 
+		m_AccJumpSec += elapsedSec;
+		if (m_IsGrounded)
+		{
+			m_CenterPos.y++;
+			m_Physics.SetPlayerSpeed(Vector2f{ m_Physics.GetPlayerSpeed().x,140.f });
+			m_IsGrounded = false;
+		}
+		if (m_AccJumpSec < 0.38f and m_AccJumpSec > 0.1f and m_Physics.GetPlayerSpeed().y > 0)
+		{
+			m_Physics.SetPlayerSpeed(Vector2f{ m_Physics.GetPlayerSpeed().x,170.f });
+		}
+
+		std::cout << m_AccJumpSec << std::endl;
 	}
-	
 	else
 	{
-		m_PlayerForce.y = 0.f;
+		m_AccJumpSec = 0;
 	}
+	if(m_IsGrounded)
+	{
+		m_AccJumpSec = 0;
+	}
+
 	if (pStates[SDL_SCANCODE_R])
 	{
 		m_MarioState = MarioState::none;
@@ -143,7 +157,7 @@ void Mario::HandlePlayerInput(const Uint8* pStates, float elapsedSec)
 	m_Physics.SetPlayerInput(m_PlayerForce);
 }
 
-void Mario::UpdateState()
+void Mario::UpdateState(const std::vector<Block*>& blocks)
 {
 	if (m_MarioState != MarioState::ducking)
 	{
@@ -153,6 +167,29 @@ void Mario::UpdateState()
 	}
 	if (m_Physics.GetPlayerSpeed().x < 0)m_IsRight = false;
 	if (m_Physics.GetPlayerSpeed().x > 0)m_IsRight = true;
+
+	for (int i{}; i < blocks.size(); i++)
+	{
+		switch (blocks[i]->PickUpItem(m_CenterPos))
+		{
+		case ItemType::mushroom:
+
+			break;
+		case ItemType::star:
+
+			break;
+		case ItemType::pow:
+
+			break;
+		case ItemType::leaf:
+
+			break;
+		case ItemType::empty:
+
+		default:
+			break;
+		}
+	}
 }
 
 Point2f Mario::GetPos()

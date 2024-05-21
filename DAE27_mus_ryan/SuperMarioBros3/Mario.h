@@ -36,12 +36,13 @@ private:
 
 	Rectf m_SrcRectSprite;
 	float m_AccSec;
+	float m_AccJumpSec;
 	int m_FrameNr;
 
 	Physics m_Physics;
 
 	void Animate(float elapsedSec);
 	void HandlePlayerInput(const Uint8* pStates,float elapsedSec);
-	void UpdateState();
+	void UpdateState(const std::vector<Block*>& blocks);
 };
 

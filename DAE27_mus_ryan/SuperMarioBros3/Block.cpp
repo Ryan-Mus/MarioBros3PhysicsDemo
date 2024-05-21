@@ -4,8 +4,8 @@
 Texture* Block::m_pSpriteSheet{ nullptr };
 
 
-Block::Block(const BlockType& blockType, const Point2f& pos): m_BlockType{blockType},m_LeftBottom{pos}
-,m_ScrRect{},m_CumSec{},m_NrFrames{},m_Frame{},m_IsHit{}
+Block::Block(const BlockType& blockType, const ItemType& itemType, const Point2f& pos): m_BlockType{blockType},m_LeftBottom{pos}
+,m_ScrRect{},m_CumSec{},m_NrFrames{},m_Frame{},m_IsHit{}, m_Item{itemType,pos}
 {
 }
 
@@ -13,16 +13,27 @@ Block::Block(const BlockType& blockType, const Point2f& pos): m_BlockType{blockT
 void Block::Draw() const
 {
 	Block::m_pSpriteSheet->Draw(Rectf{ m_LeftBottom.x,m_LeftBottom.y,m_ScrRect.width,m_ScrRect.height }, m_ScrRect);
+	m_Item.Draw();
 }
 
-void Block::Update(float elapsedSec)
+void Block::Update(float elapsedSec, std::vector<std::vector<Point2f>>& vertices)
 {
 	Animate(elapsedSec);
+	m_Item.Update(elapsedSec);
+	m_Item.CalcMapCollision(vertices);
 }
 
 void Block::SetIsHit(bool isHit)
 {
 	m_IsHit = isHit;
+	if (isHit)
+	{
+		m_Item.Spawn();
+		if (m_BlockType == BlockType::lucky)
+		{
+			m_BlockType = BlockType::empty;
+		}
+	}
 }
 
 void Block::ChangeType(const BlockType& newBlockType)
@@ -30,9 +41,15 @@ void Block::ChangeType(const BlockType& newBlockType)
 	m_BlockType = newBlockType;
 }
 
-void Block::SetTexture(Texture* spriteSheet)
+void Block::SetTexture(Texture* blockspriteSheet, Texture* itemspritesheet)
 {
-	Block::m_pSpriteSheet = spriteSheet;
+	Block::m_pSpriteSheet = blockspriteSheet;
+	m_Item.SetTexture(itemspritesheet);
+}
+
+ItemType Block::PickUpItem(const Point2f& playerpos)
+{
+	return m_Item.PickUp(playerpos);
 }
 
 Block::BlockType Block::GetType() const

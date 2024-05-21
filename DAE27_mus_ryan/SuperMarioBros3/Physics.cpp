@@ -35,7 +35,10 @@ bool Physics::CalcCollision(const Point2f& pos, const std::vector<Block*>& block
             }
         }
     }
-    groundCollision = groundCollision or HandleBlockCollision(pos, blocks);
+    if (HandleBlockCollision(pos, blocks))
+    {
+        groundCollision = true;
+    }
     HandleEnemyCollision(pos, enemies);
       
     //std::cout << "collisionCount: " << m_CollisionCounter << std::endl;
@@ -45,7 +48,7 @@ bool Physics::CalcCollision(const Point2f& pos, const std::vector<Block*>& block
 void Physics::UpdatePos(Point2f& pos, float elapsedSec)
 {
     std::cout << "Force: " << GetTotalForce() << std::endl;
-    float maxSpeedX{ 250.f };
+    float maxSpeedX{ 125.f };
     if(GetTotalForce().SquaredLength() > 100.f)
     {
         m_Velocity += GetTotalForce() / m_Mass * elapsedSec;
@@ -172,6 +175,10 @@ bool Physics::HandleBlockCollision(const Point2f& pos, const std::vector<Block*>
         Point2f RightTop{ blocks[i]->GetLeftBottom().x + blocks[i]->GetScrRect().width,blocks[i]->GetLeftBottom().y + blocks[i]->GetScrRect().height };
 
         m_vNormal = Vector2f{ 0,0 };
+
+        
+
+
         switch (blockType)
         {
 
@@ -211,6 +218,7 @@ bool Physics::HandleBlockCollision(const Point2f& pos, const std::vector<Block*>
                 Bounce(0.9f);
                 CalcForces(LeftTop, RightTop);
                 m_CollisionCounter++;
+                
             }
             if (IsCloseToLine(pos, Point2f{ LeftBottom.x + 1,LeftBottom.y }, Point2f{ RightBottom.x - 1,RightBottom.y }))//bottom
             {
@@ -260,6 +268,31 @@ bool Physics::HandleBlockCollision(const Point2f& pos, const std::vector<Block*>
             }
             break;
         case Block::BlockType::empty:
+            if (IsCloseToLine(pos, Point2f{ LeftTop.x + 1,LeftTop.y }, Point2f{ RightTop.x - 1,RightTop.y })) //top
+            {
+                Bounce(0);
+                CalcForces(LeftTop, RightTop);
+                m_CollisionCounter++;
+
+            }
+            if (IsCloseToLine(pos, Point2f{ LeftBottom.x + 1,LeftBottom.y }, Point2f{ RightBottom.x - 1,RightBottom.y }))//bottom
+            {
+                Bounce(0.5f);
+                CalcForces(LeftBottom, RightBottom);
+                m_CollisionCounter++;
+            }
+            if (IsCloseToLine(pos, Point2f{ LeftTop.x,LeftTop.y - 2.5f }, Point2f{ LeftBottom.x,LeftBottom.y + 2.5f }))//left
+            {
+                Bounce(0);
+                CalcForces(LeftTop, LeftBottom);
+                m_CollisionCounter++;
+            }
+            if (IsCloseToLine(pos, Point2f{ RightTop.x,RightTop.y - 2.5f }, Point2f{ RightBottom.x ,RightBottom.y + 2.5f }))//right
+            {
+                Bounce(0);
+                CalcForces(RightTop, RightBottom);
+                m_CollisionCounter++;
+            }
             break;
         default:
             break;
@@ -278,7 +311,7 @@ bool Physics::HandleEnemyCollision(const Point2f& pos, const std::vector<Enemy*>
     for (Enemy* enemies : Enemies)
     {
         Enemy::EnemyType enemyType{ enemies->GetEnemyType()};
-        
+
         Point2f LeftBottom{ enemies->GetCollisionBox().left,enemies->GetCollisionBox().bottom};
         Point2f RightBottom{ enemies->GetCollisionBox().left+enemies->GetCollisionBox().width,enemies->GetCollisionBox().bottom};
         Point2f LeftTop{ enemies->GetCollisionBox().left,enemies->GetCollisionBox().bottom+enemies->GetCollisionBox().height};

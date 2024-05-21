@@ -27,25 +27,27 @@ void Game::Initialize( )
 	float mapHeight{ m_pMapTexture->GetHeight() };
 	
 	m_pBlocks.reserve(40);
-	
-	m_pBlocks.push_back(new Block{ Block::BlockType::lucky,Point2f{576.f,mapHeight - 352.f}});
 
-	m_pBlocks.push_back(new Block{ Block::BlockType::coin,Point2f{1056.f,mapHeight - 303.f} });
-	m_pBlocks.push_back(new Block{ Block::BlockType::coin,Point2f{1072.f,mapHeight - 303.f} });
-	m_pBlocks.push_back(new Block{ Block::BlockType::coin,Point2f{1088.f,mapHeight - 352.f} });
-	m_pBlocks.push_back(new Block{ Block::BlockType::coin,Point2f{1104.f,mapHeight - 352.f} });
-	m_pBlocks.push_back(new Block{ Block::BlockType::coin,Point2f{1120.f,mapHeight - 352.f} });
-	m_pBlocks.push_back(new Block{ Block::BlockType::coin,Point2f{1120.f,mapHeight - 288.f} });
-	m_pBlocks.push_back(new Block{ Block::BlockType::coin,Point2f{1136.f,mapHeight - 288.f} });
-	m_pBlocks.push_back(new Block{ Block::BlockType::coin,Point2f{1152.f,mapHeight - 288.f} });
-	m_pBlocks.push_back(new Block{ Block::BlockType::brick,Point2f{1184.f,mapHeight - 384.f} });
-	m_pBlocks.push_back(new Block{ Block::BlockType::brick,Point2f{1200.f,mapHeight - 384.f} });
-	m_pBlocks.push_back(new Block{ Block::BlockType::note,Point2f{1488.f,mapHeight - 288.f} });
-	m_pBlocks.push_back(new Block{ Block::BlockType::note,Point2f{1536.f,mapHeight - 288.f} });
-	m_pBlocks.push_back(new Block{ Block::BlockType::note,Point2f{1808.f,mapHeight - 336.f} });
-	m_pBlocks.push_back(new Block{ Block::BlockType::note,Point2f{1856.f,mapHeight - 320.f} });
-	m_pBlocks.push_back(new Block{ Block::BlockType::note,Point2f{1904.f,mapHeight - 304.f} });
-	m_pBlocks.push_back(new Block{ Block::BlockType::lucky,Point2f{2128.f,mapHeight - 352.f} });
+	m_pBlocks.push_back(new Block{ Block::BlockType::lucky,ItemType::star,Point2f{176.f,mapHeight - 302.f} });
+	
+	m_pBlocks.push_back(new Block{ Block::BlockType::lucky,ItemType::mushroom,Point2f{576.f,mapHeight - 352.f}});
+
+	m_pBlocks.push_back(new Block{ Block::BlockType::coin,ItemType::empty,Point2f{1056.f,mapHeight - 303.f} });
+	m_pBlocks.push_back(new Block{ Block::BlockType::coin,ItemType::empty,Point2f{1072.f,mapHeight - 303.f} });
+	m_pBlocks.push_back(new Block{ Block::BlockType::coin,ItemType::empty,Point2f{1088.f,mapHeight - 352.f} });
+	m_pBlocks.push_back(new Block{ Block::BlockType::coin,ItemType::empty,Point2f{1104.f,mapHeight - 352.f} });
+	m_pBlocks.push_back(new Block{ Block::BlockType::coin,ItemType::empty,Point2f{1120.f,mapHeight - 352.f} });
+	m_pBlocks.push_back(new Block{ Block::BlockType::coin,ItemType::empty,Point2f{1120.f,mapHeight - 288.f} });
+	m_pBlocks.push_back(new Block{ Block::BlockType::coin,ItemType::empty,Point2f{1136.f,mapHeight - 288.f} });
+	m_pBlocks.push_back(new Block{ Block::BlockType::coin,ItemType::empty,Point2f{1152.f,mapHeight - 288.f} });
+	m_pBlocks.push_back(new Block{ Block::BlockType::brick,ItemType::empty,Point2f{1184.f,mapHeight - 384.f} });
+	m_pBlocks.push_back(new Block{ Block::BlockType::brick,ItemType::pow,Point2f{1200.f,mapHeight - 384.f} });
+	m_pBlocks.push_back(new Block{ Block::BlockType::note,ItemType::empty,Point2f{1488.f,mapHeight - 288.f} });
+	m_pBlocks.push_back(new Block{ Block::BlockType::note,ItemType::leaf,Point2f{1536.f,mapHeight - 288.f} });
+	m_pBlocks.push_back(new Block{ Block::BlockType::note,ItemType::empty,Point2f{1808.f,mapHeight - 336.f} });
+	m_pBlocks.push_back(new Block{ Block::BlockType::note,ItemType::empty,Point2f{1856.f,mapHeight - 320.f} });
+	m_pBlocks.push_back(new Block{ Block::BlockType::note,ItemType::empty,Point2f{1904.f,mapHeight - 304.f} });
+	m_pBlocks.push_back(new Block{ Block::BlockType::lucky,ItemType::star,Point2f{2128.f,mapHeight - 352.f} });
 
 	
 	m_pEnemies.reserve(40);
@@ -58,8 +60,8 @@ void Game::InitTextures()
 {
 	m_pTextureManager = new TextureManager{};
 	m_pMapTexture = new Texture{ "Stage 1-2.png" };
-	Block block{Block::BlockType::coin,Point2f{}};
-	block.SetTexture(m_pTextureManager->GetTexture(SpriteSheet::blocks));
+	Block block{Block::BlockType::coin,ItemType::empty,Point2f{}};
+	block.SetTexture(m_pTextureManager->GetTexture(SpriteSheet::blocks),m_pTextureManager->GetTexture(SpriteSheet::items));
 	Goomba enemy{ Point2f{},Vector2f{}};
 	enemy.SetTexture(m_pTextureManager->GetTexture(SpriteSheet::enemies));
 	Fireball fireball{ Point2f{} };
@@ -88,7 +90,8 @@ void Game::Update( float elapsedSec )
 	m_pPlayer->Update(elapsedSec,  pStates, m_pBlocks,m_pEnemies);
 	for (Block* blocks : m_pBlocks)
 	{
-		blocks->Update(elapsedSec);
+		blocks->Update(elapsedSec,m_MapVertices);
+		
 	}
 	for (Enemy* enemies : m_pEnemies)
 	{

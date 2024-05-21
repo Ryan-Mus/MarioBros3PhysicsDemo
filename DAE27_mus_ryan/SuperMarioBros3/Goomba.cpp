@@ -41,18 +41,21 @@ void Goomba::CalcMapCollision(std::vector<std::vector<Point2f>>& vertices)
 	{
 		for (int i{}; i < vertices.size(); i++)
 		{
+			if (utils::Raycast(vertices[i], rayDownRight1, rayDownRight2, downRight))
+			{
+				m_Velocity.y = 0;
+				m_Pos.y = downRight.intersectPoint.y;
+				
+				
+				//std::cout << "Hit Down Right\n";
+			}
 			if (utils::Raycast(vertices[i], rayDownLeft1, rayDownLeft2, downLeft))
 			{
 				m_Velocity.y = 0;
 				m_Pos.y = downLeft.intersectPoint.y;
 				//std::cout << "Hit Down Left \n";
 			}
-			if (utils::Raycast(vertices[i], rayDownRight1, rayDownRight2, downRight))
-			{
-				m_Velocity.y = 0;
-				m_Pos.y = downRight.intersectPoint.y;
-				//std::cout << "Hit Down Right\n";
-			}
+			
 			if (utils::Raycast(vertices[i], rayLeft1, rayLeft2, left))
 			{
 				m_Velocity.x = -m_Velocity.x;
