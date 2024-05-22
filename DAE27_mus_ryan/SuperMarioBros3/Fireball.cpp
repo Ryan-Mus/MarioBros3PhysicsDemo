@@ -36,6 +36,11 @@ void Fireball::Shoot(const Point2f& spawnPoint,const Point2f& target)
 	if (m_Velocity.y > 0 and abs(m_Pos.x - target.x) < 20.f) m_Velocity.x = 0;
 }
 
+Point2f Fireball::GetPos() noexcept
+{
+	return m_Pos;
+}
+
 void Fireball::SetTexture(Texture* texture)
 {
 	m_pTexture = texture;

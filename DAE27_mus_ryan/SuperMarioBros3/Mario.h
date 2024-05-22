@@ -17,13 +17,21 @@ class Mario final
 		sliding,
 		none,
 	};
+
+	enum class MarioType
+	{
+		big,
+		small,
+		leaf,
+		star,
+	};
 public:
 	explicit Mario(const Point2f& startPos, const std::vector<std::vector<Point2f>>& Vertices, Texture* spritesheet);
 
 	void Draw() ;
 	void Update(float elapsedSec, const Uint8* pStates, const std::vector<Block*>& blocks, const std::vector<Enemy*>& Enemy);
 	
-	Point2f GetPos();
+	Point2f GetPos() noexcept;
 private:
 	Point2f m_CenterPos;;
 	Vector2f m_PlayerForce;
@@ -31,18 +39,20 @@ private:
 	Texture* m_pSpriteSheet;
 	
 	MarioState m_MarioState;
+	MarioType m_MarioType;
 	bool m_IsRight;
 	bool m_IsGrounded;
+	float m_InvincibleTime;
+	float m_AccJumpSec;
 
 	Rectf m_SrcRectSprite;
 	float m_AccSec;
-	float m_AccJumpSec;
 	int m_FrameNr;
 
 	Physics m_Physics;
 
 	void Animate(float elapsedSec);
 	void HandlePlayerInput(const Uint8* pStates,float elapsedSec);
-	void UpdateState(const std::vector<Block*>& blocks);
+	void UpdateState(float elapsedSec,const std::vector<Block*>& blocks);
 };
 

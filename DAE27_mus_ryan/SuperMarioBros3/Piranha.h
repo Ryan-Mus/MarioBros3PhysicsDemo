@@ -9,7 +9,8 @@ public:
 
 	virtual void Update(float elapsedSec) override;
 	void Aim(const Point2f& targetPos);
-	virtual void Draw() const;
+	virtual void Draw() const override;
+	Point2f GetFireballPos() noexcept;
 private:
 	Fireball m_bullet;
 	float m_AccSec;

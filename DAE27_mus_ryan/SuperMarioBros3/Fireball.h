@@ -10,6 +10,7 @@ public:
 	void Update(float elapsedSec);
 	void Shoot(const Point2f& spawnPoint, const Point2f& target);
 
+	Point2f GetPos() noexcept;
 	void SetTexture(Texture* texture);
 private:
 	Point2f m_Pos;

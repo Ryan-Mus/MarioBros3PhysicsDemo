@@ -11,6 +11,7 @@ public:
 		note,
 		lucky,
 		empty,
+		none,
 	};
 	explicit Block(const BlockType& blockType,const ItemType& itemType, const Point2f& pos);
 

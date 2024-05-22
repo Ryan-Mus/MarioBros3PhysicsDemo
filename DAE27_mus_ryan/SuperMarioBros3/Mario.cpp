@@ -2,9 +2,9 @@
 #include "Mario.h"
 #include <iostream>
 
-Mario::Mario(const Point2f& startPos, const std::vector<std::vector<Point2f>>& Vertices, Texture* spritesheet):
-	m_PlayerForce{}, m_CenterPos{ startPos }, m_IsRight{}, m_IsGrounded{ false }, m_FrameNr{},
-	m_SrcRectSprite{}, m_AccSec{}, m_MarioState{MarioState::none}, m_Physics{Vertices},m_pSpriteSheet{spritesheet}
+Mario::Mario(const Point2f& startPos, const std::vector<std::vector<Point2f>>& Vertices, Texture* spritesheet) :
+	m_PlayerForce{}, m_CenterPos{ startPos }, m_IsRight{}, m_IsGrounded{ false }, m_FrameNr{}, m_AccJumpSec{},m_InvincibleTime{},
+	m_SrcRectSprite{}, m_AccSec{}, m_MarioState{MarioState::none}, m_Physics{Vertices},m_pSpriteSheet{spritesheet}, m_MarioType{MarioType::small}
 {
 }
 
@@ -37,7 +37,7 @@ void Mario::Draw()
 void Mario::Update(float elapsedSec,  const Uint8* pStates, const std::vector<Block*>& blocks, const std::vector<Enemy*>& enemies)
 {
 	HandlePlayerInput(pStates,elapsedSec);
-	UpdateState(blocks);
+	UpdateState(elapsedSec,blocks);
 	Animate(elapsedSec);
 	m_IsGrounded = m_Physics.CalcCollision(m_CenterPos,blocks,enemies);
 	m_Physics.UpdatePos(m_CenterPos, elapsedSec);
@@ -46,48 +46,195 @@ void Mario::Update(float elapsedSec,  const Uint8* pStates, const std::vector<Bl
 
 void Mario::Animate(float elapsedSec)
 {
-	
-	switch (m_MarioState)
+	switch (m_MarioType)
 	{
-	case Mario::MarioState::jumping:
-		m_SrcRectSprite = Rectf{73.f,93.f,16.f,26.f };
-		break;
-	case Mario::MarioState::running:
-		m_AccSec += elapsedSec;
+	case Mario::MarioType::big:
+		switch (m_MarioState)
+		{
+		case Mario::MarioState::jumping:
+			m_SrcRectSprite = Rectf{ 73.f,93.f,16.f,26.f };
+			break;
+		case Mario::MarioState::running:
+			m_AccSec += elapsedSec;
 
-		if (m_AccSec > (5.f / std::abs(m_Physics.GetPlayerSpeed().x)))
-		{
-			++m_FrameNr %= 3;
-			m_AccSec -= 5.f/std::abs(m_Physics.GetPlayerSpeed().x);
-		}
-		switch (m_FrameNr)
-		{
-		case 0:
-			m_SrcRectSprite.left = 1.f;
+			if (m_AccSec > (5.f / std::abs(m_Physics.GetPlayerSpeed().x)))
+			{
+				++m_FrameNr %= 3;
+				m_AccSec -= 5.f / std::abs(m_Physics.GetPlayerSpeed().x);
+			}
+			switch (m_FrameNr)
+			{
+			case 0:
+				m_SrcRectSprite.left = 1.f;
+				break;
+			case 1:
+				m_SrcRectSprite.left = 19.f;
+				break;
+			case 2:
+				m_SrcRectSprite.left = 37.f;
+				break;
+			default:
+				m_SrcRectSprite.left = 1.f;
+				break;
+			}
+			//std::cout << m_FrameNr << " " << m_AccSec <<  std::endl;
+			m_SrcRectSprite.bottom = 93.f;
+			m_SrcRectSprite.width = 16.f;
+			m_SrcRectSprite.height = 27.f;
 			break;
-		case 1: 
-			m_SrcRectSprite.left = 19.f;
+		case Mario::MarioState::ducking:
+			m_SrcRectSprite = Rectf{ 54.f,100.f,16.f,20.f };
 			break;
-		case 2:
-			m_SrcRectSprite.left = 37.f;
+		case Mario::MarioState::none:
+			m_SrcRectSprite = Rectf{ 1.f,93.f,14.f,27.f };
 			break;
 		default:
-			m_SrcRectSprite.left = 1.f;
 			break;
 		}
-		//std::cout << m_FrameNr << " " << m_AccSec <<  std::endl;
-		m_SrcRectSprite.bottom = 93.f;
-		m_SrcRectSprite.width = 14.f;
-		m_SrcRectSprite.height = 27.f;
 		break;
-	case Mario::MarioState::ducking:
-		m_SrcRectSprite = Rectf{ 54.f,100.f,16.f,20.f };
+	case Mario::MarioType::small:
+		switch (m_MarioState)
+		{
+		case Mario::MarioState::jumping:
+			m_SrcRectSprite = Rectf{ 37.f,16.f,16.f,16.f };
+			break;
+		case Mario::MarioState::running:
+			m_AccSec += elapsedSec;
+
+			if (m_AccSec > (5.f / std::abs(m_Physics.GetPlayerSpeed().x)))
+			{
+				++m_FrameNr %= 2;
+				m_AccSec -= 5.f / std::abs(m_Physics.GetPlayerSpeed().x);
+			}
+			switch (m_FrameNr)
+			{
+			case 0:
+				m_SrcRectSprite.left = 3.f;
+				break;
+			case 1:
+				m_SrcRectSprite.left = 20.f;
+				break;
+			default:
+				m_SrcRectSprite.left = 3.f;
+				break;
+			}
+			//std::cout << m_FrameNr << " " << m_AccSec <<  std::endl;
+			m_SrcRectSprite.bottom = 16.f;
+			m_SrcRectSprite.width = 12.f;
+			m_SrcRectSprite.height = 16.f;
+			break;
+		case Mario::MarioState::ducking:
+			m_SrcRectSprite = Rectf{ 3.f,16.f,12.f,16.f };
+			break;
+		case Mario::MarioState::none:
+			m_SrcRectSprite = Rectf{ 3.f,16.f,12.f,16.f };
+			break;
+		default:
+			break;
+		}
 		break;
-	case Mario::MarioState::none:
-		m_SrcRectSprite = Rectf{ 1.f,93.f,14.f,27.f };
+	case Mario::MarioType::leaf:
+		switch (m_MarioState)
+		{
+		case Mario::MarioState::jumping:
+			m_SrcRectSprite = Rectf{ 105.f,350.f,21.f,28.f };
+			break;
+		case Mario::MarioState::running:
+			m_AccSec += elapsedSec;
+
+			if (m_AccSec > (5.f / std::abs(m_Physics.GetPlayerSpeed().x)))
+			{
+				++m_FrameNr %= 3;
+				m_AccSec -= 5.f / std::abs(m_Physics.GetPlayerSpeed().x);
+			}
+			switch (m_FrameNr)
+			{
+			case 0:
+				m_SrcRectSprite.left = 1.f;
+				break;
+			case 1:
+				m_SrcRectSprite.left = 27.f;
+				break;
+			case 2:
+				m_SrcRectSprite.left = 53.f;
+				break;
+			default:
+				m_SrcRectSprite.left = 1.f;
+				break;
+			}
+			//std::cout << m_FrameNr << " " << m_AccSec <<  std::endl;
+			m_SrcRectSprite.bottom = 350.f;
+			m_SrcRectSprite.width = 21.f;
+			m_SrcRectSprite.height = 28.f;
+			break;
+		case Mario::MarioState::ducking:
+			m_SrcRectSprite = Rectf{ 79.f,360.f,22.f,18.f };
+			break;
+		case Mario::MarioState::none:
+			m_SrcRectSprite = Rectf{ 1.f,350.f,21.f,28.f };
+			break;
+		default:
+			break;
+		}
+		break;
+	case Mario::MarioType::star:
+		switch (m_MarioState)
+		{
+		case Mario::MarioState::jumping:
+			m_SrcRectSprite = Rectf{ 73.f,93.f,16.f,26.f };
+			break;
+		case Mario::MarioState::running:
+			m_AccSec += elapsedSec;
+
+			if (m_AccSec > (5.f / std::abs(m_Physics.GetPlayerSpeed().x)))
+			{
+				++m_FrameNr %= 3;
+				m_AccSec -= 5.f / std::abs(m_Physics.GetPlayerSpeed().x);
+			}
+			switch (m_FrameNr)
+			{
+			case 0:
+				m_SrcRectSprite.left = 1.f;
+				break;
+			case 1:
+				m_SrcRectSprite.left = 19.f;
+				break;
+			case 2:
+				m_SrcRectSprite.left = 37.f;
+				break;
+			default:
+				m_SrcRectSprite.left = 1.f;
+				break;
+			}
+			//std::cout << m_FrameNr << " " << m_AccSec <<  std::endl;
+			m_SrcRectSprite.bottom = 93.f;
+			m_SrcRectSprite.width = 16.f;
+			m_SrcRectSprite.height = 27.f;
+			break;
+		case Mario::MarioState::ducking:
+			m_SrcRectSprite = Rectf{ 54.f,100.f,16.f,20.f };
+			break;
+		case Mario::MarioState::none:
+			m_SrcRectSprite = Rectf{ 1.f,93.f,14.f,27.f };
+			break;
+		default:
+			break;
+		}
 		break;
 	default:
 		break;
+	}
+	if (m_Physics.GetImmuneState())
+	{
+		m_InvincibleTime += elapsedSec;
+		if (m_InvincibleTime > 0.1f)
+		{
+			m_SrcRectSprite = Rectf{ 76.f,0.f,2.f,2.f };
+		}
+		if (m_InvincibleTime > 0.2f)
+		{
+			m_InvincibleTime -= 0.2f;
+		}
 	}
 }
 
@@ -157,7 +304,7 @@ void Mario::HandlePlayerInput(const Uint8* pStates, float elapsedSec)
 	m_Physics.SetPlayerInput(m_PlayerForce);
 }
 
-void Mario::UpdateState(const std::vector<Block*>& blocks)
+void Mario::UpdateState(float elapsedSec, const std::vector<Block*>& blocks)
 {
 	if (m_MarioState != MarioState::ducking)
 	{
@@ -168,31 +315,66 @@ void Mario::UpdateState(const std::vector<Block*>& blocks)
 	if (m_Physics.GetPlayerSpeed().x < 0)m_IsRight = false;
 	if (m_Physics.GetPlayerSpeed().x > 0)m_IsRight = true;
 
+	m_Physics.UpdateImmune(elapsedSec);
+	switch (m_Physics.GetNrLives())
+	{
+	case 0:
+			//reset level
+		std::cout << "you died\n";
+		break;
+	case 1:
+		m_MarioType = MarioType::small;
+		break;
+	case 2:
+		m_MarioType = MarioType::big;
+	default:
+		break;
+	}
+
 	for (int i{}; i < blocks.size(); i++)
 	{
 		switch (blocks[i]->PickUpItem(m_CenterPos))
 		{
 		case ItemType::mushroom:
-
+			if (m_Physics.GetNrLives() == 1)
+			{
+				m_Physics.AddLife();
+				m_MarioType = MarioType::big;
+			}
 			break;
 		case ItemType::star:
-
+			m_MarioType = MarioType::star;
+			m_Physics.MakeImmune(10);
 			break;
 		case ItemType::pow:
-
+			for (int j{}; j < blocks.size(); j++)
+			{
+				if (blocks[j]->GetType() == Block::BlockType::coin)
+				{
+					blocks[j]->ChangeType(Block::BlockType::brick);
+				}
+			}
 			break;
 		case ItemType::leaf:
-
+			if (m_Physics.GetNrLives() == 2)
+			{
+				m_MarioType = MarioType::leaf;
+				m_Physics.AddLife();
+			}
+			else
+			{
+				m_Physics.AddLife();
+			}
 			break;
 		case ItemType::empty:
-
+			break;
 		default:
 			break;
 		}
 	}
 }
 
-Point2f Mario::GetPos()
+Point2f Mario::GetPos() noexcept
 {
 	return m_CenterPos;
 }

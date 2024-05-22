@@ -121,6 +121,9 @@ void Block::Animate(float elapsedSec)
 		m_ScrRect = Rectf
 		{ 1021.f,18.f,16.f,16.f };
 		break;
+	case Block::BlockType::none:
+		m_ScrRect = Rectf{ 943.f,69.f,1.f,1.f };
+		break;
 	default:
 		break;
 	}

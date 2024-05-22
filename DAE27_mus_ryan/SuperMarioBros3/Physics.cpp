@@ -3,10 +3,11 @@
 #include "utils.h"
 #include <iostream>
 #include "Paragoomba.h"
+#include "Piranha.h"
 
 Physics::Physics(const std::vector<std::vector<Point2f>>& mapVertices):
-    m_MapVertices{mapVertices}, m_Mass{1},m_BounceEnemy{0.5f},m_DynFriction{0.4f},m_StatFriction{0.5f},m_CollisionCounter{},
-    m_Radius{10},m_vFriction{},m_vGravity{0,-600}, m_vNormal{}, m_vPlayerInput{},m_vReactForce{},m_Velocity{}
+    m_MapVertices{mapVertices}, m_Mass{1},m_BounceEnemy{0.5f},m_DynFriction{0.4f},m_StatFriction{0.5f},m_CollisionCounter{},m_Lives{2},
+    m_Radius{10},m_vFriction{},m_vGravity{0,-600}, m_vNormal{}, m_vPlayerInput{},m_vReactForce{},m_Velocity{},m_IsImmune{false}, m_ImmuneTime{0}
 {
 }
 
@@ -39,7 +40,11 @@ bool Physics::CalcCollision(const Point2f& pos, const std::vector<Block*>& block
     {
         groundCollision = true;
     }
-    HandleEnemyCollision(pos, enemies);
+    if (!m_IsImmune)
+    {
+        HandleEnemyCollision(pos, enemies);
+    }
+    
       
     //std::cout << "collisionCount: " << m_CollisionCounter << std::endl;
     return groundCollision;
@@ -84,7 +89,7 @@ void Physics::SetPlayerInput(const Vector2f& playerForce)
     m_vPlayerInput = playerForce;
 }
 
-Vector2f Physics::GetPlayerSpeed() const
+Vector2f Physics::GetPlayerSpeed() const noexcept
 {
     return  m_Velocity;
 }
@@ -92,6 +97,39 @@ Vector2f Physics::GetPlayerSpeed() const
 void Physics::SetPlayerSpeed(const Vector2f& velocity)
 {
     m_Velocity = velocity;
+}
+
+void Physics::MakeImmune(float time)
+{
+    m_IsImmune = true;
+    m_ImmuneTime = time;
+}
+
+void Physics::UpdateImmune(float elapsedSec)
+{
+    if (m_IsImmune)
+    {
+        m_ImmuneTime -= elapsedSec;
+        if (m_ImmuneTime < 0)
+        {
+            m_IsImmune = false;
+        }
+    }
+}
+
+bool Physics::GetImmuneState() noexcept
+{
+    return m_IsImmune;
+}
+
+int Physics::GetNrLives() noexcept
+{
+    return m_Lives;
+}
+
+void Physics::AddLife() noexcept
+{
+    m_Lives++;
 }
 
 Vector2f Physics::GetTotalForce() const
@@ -162,6 +200,12 @@ void Physics::Bounce(float bounceFactor)
     m_Velocity -= (1+bounceFactor) * (m_vNormal.DotProduct(m_Velocity) * m_vNormal);
 }
 
+void Physics::LoseLife()
+{
+    m_Lives--;
+    MakeImmune(3.f);
+}
+
 bool Physics::HandleBlockCollision(const Point2f& pos, const std::vector<Block*>& blocks)
 {
     bool groundCollision{};
@@ -176,13 +220,14 @@ bool Physics::HandleBlockCollision(const Point2f& pos, const std::vector<Block*>
 
         m_vNormal = Vector2f{ 0,0 };
 
-        
-
-
         switch (blockType)
         {
 
         case Block::BlockType::coin:
+            if (utils::GetDistance(pos, Point2f{ (LeftBottom.x + RightTop.x) / 2,(LeftBottom.y + RightTop.y) / 2 }) < 16.f)
+            {
+                blocks[i]->ChangeType(Block::BlockType::none);
+            }
             break;
         case Block::BlockType::brick:
             if (IsCloseToLine(pos, Point2f{ LeftTop.x + 1,LeftTop.y }, Point2f{ RightTop.x - 1,RightTop.y })) //top
@@ -294,6 +339,8 @@ bool Physics::HandleBlockCollision(const Point2f& pos, const std::vector<Block*>
                 m_CollisionCounter++;
             }
             break;
+        case Block::BlockType::none:
+            break;
         default:
             break;
         }
@@ -327,17 +374,20 @@ bool Physics::HandleEnemyCollision(const Point2f& pos, const std::vector<Enemy*>
                 if (IsCloseToLine(pos, Point2f{ LeftBottom.x + 1,LeftBottom.y }, Point2f{ RightBottom.x - 1,RightBottom.y }))//bottom
                 {
                     m_CollisionCounter++;
+                    LoseLife();
                     //std::cout << "you got hit\n";
 
                 }
                 else if (IsCloseToLine(pos, Point2f{ LeftTop.x,LeftTop.y - 2.5f }, Point2f{ LeftBottom.x,LeftBottom.y }))//left
                 {
                     m_CollisionCounter++;
+                    LoseLife();
                     //std::cout << "you got hit\n";
                 }
                 else if (IsCloseToLine(pos, Point2f{ RightTop.x,RightTop.y - 2.5f }, Point2f{ RightBottom.x ,RightBottom.y }))//right
                 {
                     m_CollisionCounter++;
+                    LoseLife();
                     //std::cout << "you got hit\n";
                 }
                 else if (IsCloseToLine(pos, Point2f{ LeftTop.x,LeftTop.y }, Point2f{ RightTop.x,RightTop.y })) //top
@@ -352,17 +402,20 @@ bool Physics::HandleEnemyCollision(const Point2f& pos, const std::vector<Enemy*>
                 if (IsCloseToLine(pos, Point2f{ LeftBottom.x + 1,LeftBottom.y }, Point2f{ RightBottom.x - 1,RightBottom.y }))//bottom
                 {
                     m_CollisionCounter++;
+                    LoseLife();
                     //std::cout << "you got hit\n";
 
                 }
                 else if (IsCloseToLine(pos, Point2f{ LeftTop.x,LeftTop.y - 2.5f }, Point2f{ LeftBottom.x,LeftBottom.y }))//left
                 {
                     m_CollisionCounter++;
+                    LoseLife();
                     //std::cout << "you got hit\n";
                 }
                 else if (IsCloseToLine(pos, Point2f{ RightTop.x,RightTop.y - 2.5f }, Point2f{ RightBottom.x ,RightBottom.y }))//right
                 {
                     m_CollisionCounter++;
+                    LoseLife();
                     //std::cout << "you got hit\n";
                 }
                 else if (IsCloseToLine(pos, Point2f{ LeftTop.x,LeftTop.y }, Point2f{ RightTop.x,RightTop.y })) //top
@@ -374,6 +427,29 @@ bool Physics::HandleEnemyCollision(const Point2f& pos, const std::vector<Enemy*>
                 }
                 break;
             case Enemy::EnemyType::Piranha:
+                if (IsCloseToLine(pos, Point2f{ LeftBottom.x + 1,LeftBottom.y }, Point2f{ RightBottom.x - 1,RightBottom.y }))//bottom
+                {
+                    m_CollisionCounter++;
+                    LoseLife();
+                    //std::cout << "you got hit\n";
+
+                }
+                else if (IsCloseToLine(pos, Point2f{ LeftTop.x,LeftTop.y - 2.5f }, Point2f{ LeftBottom.x,LeftBottom.y }))//left
+                {
+                    m_CollisionCounter++;
+                    LoseLife();
+                    //std::cout << "you got hit\n";
+                }
+                else if (IsCloseToLine(pos, Point2f{ RightTop.x,RightTop.y - 2.5f }, Point2f{ RightBottom.x ,RightBottom.y }))//right
+                {
+                    m_CollisionCounter++;
+                    LoseLife();
+                    //std::cout << "you got hit\n";
+                }
+                if (utils::GetDistance(pos, static_cast<Piranha*>(enemies)->GetFireballPos()) < 8.f)
+                {
+                    LoseLife();
+                }
                 break;
             default:
                 break;

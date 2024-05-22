@@ -44,6 +44,11 @@ void Piranha::Draw() const
 	Enemy::m_pSpriteSheet->Draw(Rectf{ m_StartPos.x-m_ScrRect.width/2,m_StartPos.y,32.f,32.f}, Rectf{ 309.f,240.f,32.f,32.f });
 }
 
+Point2f Piranha::GetFireballPos() noexcept
+{
+	return m_bullet.GetPos();
+}
+
 void Piranha::Animate(const Point2f& targetPos)
 {
 	bool isUp{};

@@ -13,8 +13,13 @@ public:
 	void DrawVectors(const Point2f& pos) const;
 
 	void SetPlayerInput(const Vector2f& playerForce);
-	Vector2f GetPlayerSpeed() const;
+	Vector2f GetPlayerSpeed() const noexcept;
 	void SetPlayerSpeed(const Vector2f& velocity);
+	void MakeImmune(float time);
+	void UpdateImmune(float elapsedSec);
+	bool GetImmuneState() noexcept;
+	int GetNrLives() noexcept;
+	void AddLife() noexcept;
 
 private:
 	std::vector<std::vector<Point2f>> m_MapVertices;
@@ -26,6 +31,11 @@ private:
 	const float m_Mass;
 
 	int m_CollisionCounter;
+
+	bool m_IsImmune;
+	float m_ImmuneTime;
+
+	int m_Lives;
 	
 	Vector2f m_Velocity;
 
@@ -42,6 +52,7 @@ private:
 	bool IsCloseToLine(const Point2f& pos, const Point2f& lineStart, const Point2f& lineEnd, float distance);
 	
 	void Bounce(float bounceFactor);
+	void LoseLife();
 	bool HandleBlockCollision(const Point2f& pos, const std::vector<Block*>& blocks);
 	bool HandleEnemyCollision(const Point2f& pos, const std::vector<Enemy*>& enemies);
 };
