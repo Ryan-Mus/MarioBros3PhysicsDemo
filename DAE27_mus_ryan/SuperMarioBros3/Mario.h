@@ -28,10 +28,11 @@ class Mario final
 public:
 	explicit Mario(const Point2f& startPos, const std::vector<std::vector<Point2f>>& Vertices, Texture* spritesheet);
 
-	void Draw() ;
+	void Draw() const;
 	void Update(float elapsedSec, const Uint8* pStates, const std::vector<Block*>& blocks, const std::vector<Enemy*>& Enemy);
+	bool IsDebugging()const noexcept;
 	
-	Point2f GetPos() noexcept;
+	Point2f GetPos()const noexcept;
 private:
 	Point2f m_CenterPos;;
 	Vector2f m_PlayerForce;
@@ -50,6 +51,8 @@ private:
 	int m_FrameNr;
 
 	Physics m_Physics;
+
+	bool m_DebugMode;
 
 	void Animate(float elapsedSec);
 	void HandlePlayerInput(const Uint8* pStates,float elapsedSec);

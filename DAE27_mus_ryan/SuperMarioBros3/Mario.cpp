@@ -3,12 +3,12 @@
 #include <iostream>
 
 Mario::Mario(const Point2f& startPos, const std::vector<std::vector<Point2f>>& Vertices, Texture* spritesheet) :
-	m_PlayerForce{}, m_CenterPos{ startPos }, m_IsRight{}, m_IsGrounded{ false }, m_FrameNr{}, m_AccJumpSec{},m_InvincibleTime{},
+	m_PlayerForce{}, m_CenterPos{ startPos }, m_IsRight{}, m_IsGrounded{ false }, m_FrameNr{}, m_AccJumpSec{}, m_InvincibleTime{}, m_DebugMode{ false },
 	m_SrcRectSprite{}, m_AccSec{}, m_MarioState{MarioState::none}, m_Physics{Vertices},m_pSpriteSheet{spritesheet}, m_MarioType{MarioType::small}
 {
 }
 
-void Mario::Draw() 
+void Mario::Draw() const 
 {
 	Rectf dstRect{
 		m_CenterPos.x - m_SrcRectSprite.width/2,
@@ -18,9 +18,12 @@ void Mario::Draw()
 	};
 
 	utils::SetColor(Color4f{ 0.f, 0.f, 0.f, 1.f });
-	utils::DrawRect(m_CenterPos.x - m_SrcRectSprite.width / 2, m_CenterPos.y - m_SrcRectSprite.height / 2, m_SrcRectSprite.width, m_SrcRectSprite.height);
-	utils::DrawEllipse(m_CenterPos, 10, 10);
-	m_Physics.DrawVectors(m_CenterPos);
+	if (m_DebugMode)
+	{
+		utils::DrawRect(m_CenterPos.x - m_SrcRectSprite.width / 2, m_CenterPos.y - m_SrcRectSprite.height / 2, m_SrcRectSprite.width, m_SrcRectSprite.height);
+		utils::DrawEllipse(m_CenterPos, 10, 10);
+		m_Physics.DrawVectors(m_CenterPos);
+	}
 
 	glPushMatrix();
 	if (m_IsRight)
@@ -42,6 +45,11 @@ void Mario::Update(float elapsedSec,  const Uint8* pStates, const std::vector<Bl
 	m_IsGrounded = m_Physics.CalcCollision(m_CenterPos,blocks,enemies);
 	m_Physics.UpdatePos(m_CenterPos, elapsedSec);
 
+}
+
+bool Mario::IsDebugging()const noexcept
+{
+	return m_DebugMode;
 }
 
 void Mario::Animate(float elapsedSec)
@@ -120,14 +128,14 @@ void Mario::Animate(float elapsedSec)
 			}
 			//std::cout << m_FrameNr << " " << m_AccSec <<  std::endl;
 			m_SrcRectSprite.bottom = 16.f;
-			m_SrcRectSprite.width = 12.f;
+			m_SrcRectSprite.width = 15.f;
 			m_SrcRectSprite.height = 16.f;
 			break;
 		case Mario::MarioState::ducking:
-			m_SrcRectSprite = Rectf{ 3.f,16.f,12.f,16.f };
+			m_SrcRectSprite = Rectf{ 3.f,16.f,15.f,16.f };
 			break;
 		case Mario::MarioState::none:
-			m_SrcRectSprite = Rectf{ 3.f,16.f,12.f,16.f };
+			m_SrcRectSprite = Rectf{ 3.f,16.f,15.f,16.f };
 			break;
 		default:
 			break;
@@ -295,6 +303,14 @@ void Mario::HandlePlayerInput(const Uint8* pStates, float elapsedSec)
 		m_CenterPos = Point2f{ 20.f,500.f };
 		m_Physics.SetPlayerSpeed(Vector2f{});
 	}
+	if (pStates[SDL_SCANCODE_M])
+	{
+		m_DebugMode = true;
+	}
+	if (pStates[SDL_SCANCODE_N])
+	{
+		m_DebugMode = false;
+	}
 	if (m_CenterPos.y < -10.f)
 	{
 		m_MarioState = MarioState::none;
@@ -321,12 +337,15 @@ void Mario::UpdateState(float elapsedSec, const std::vector<Block*>& blocks)
 	case 0:
 			//reset level
 		std::cout << "you died\n";
+		
 		break;
 	case 1:
 		m_MarioType = MarioType::small;
+		m_Physics.SetRadius(6.f);
 		break;
 	case 2:
 		m_MarioType = MarioType::big;
+		m_Physics.SetRadius(8.f);
 	default:
 		break;
 	}
@@ -343,7 +362,6 @@ void Mario::UpdateState(float elapsedSec, const std::vector<Block*>& blocks)
 			}
 			break;
 		case ItemType::star:
-			m_MarioType = MarioType::star;
 			m_Physics.MakeImmune(10);
 			break;
 		case ItemType::pow:
@@ -374,7 +392,7 @@ void Mario::UpdateState(float elapsedSec, const std::vector<Block*>& blocks)
 	}
 }
 
-Point2f Mario::GetPos() noexcept
+Point2f Mario::GetPos()const noexcept
 {
 	return m_CenterPos;
 }

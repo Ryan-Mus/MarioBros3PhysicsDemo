@@ -16,15 +16,16 @@ public:
 	explicit Block(const BlockType& blockType,const ItemType& itemType, const Point2f& pos);
 
 	void Draw() const;
+	void DrawCollision() const;
 	void Update(float elapsedSec, std::vector<std::vector<Point2f>>& vertices);
 
-	void SetIsHit(bool isHit);
-	void ChangeType(const BlockType& newBlockType);
+	void SetIsHit(bool isHit) noexcept;
+	void ChangeType(const BlockType& newBlockType) noexcept;
 	void SetTexture(Texture* blockspriteSheet, Texture* itemspritesheet);
 	ItemType PickUpItem(const Point2f& playerpos);
-	BlockType GetType()const;
-	Point2f GetLeftBottom()const;
-	Rectf GetScrRect()const;
+	BlockType GetType()const noexcept;
+	Point2f GetLeftBottom()const noexcept;
+	Rectf GetScrRect()const noexcept;
 
 private:
 	static Texture* m_pSpriteSheet;

@@ -16,7 +16,8 @@ Item::Item(const ItemType& itemType, const Point2f& pos) : m_ItemType{ itemType 
 		m_ScrRect = Rectf{90.f,24.f,16,16.f};
 		break;
 	case ItemType::pow:
-		m_ScrRect = Rectf{18.f,24.f,16,16.f};
+		m_ScrRect = Rectf{19.f,24.f,16,16.f};
+		m_Velocity.x = 0;
 		break;
 	case ItemType::leaf:
 		m_ScrRect = Rectf{55.f,24.f,16.f,16.f};
@@ -30,7 +31,7 @@ Item::Item(const ItemType& itemType, const Point2f& pos) : m_ItemType{ itemType 
 
 void Item::Draw() const
 {
-	if (m_IsSpawned and !m_IsPicked and m_ItemType != ItemType::pow)
+	if (m_IsSpawned and !m_IsPicked)
 	{
 		m_pSpriteSheet->Draw(Rectf{ m_Pos.x,m_Pos.y,m_ScrRect.width,m_ScrRect.height }, m_ScrRect);
 	}
@@ -41,9 +42,14 @@ void Item::Draw() const
 	}
 }
 
+void Item::DrawCollision() const
+{
+	utils::DrawEllipse(Point2f{ m_Pos.x + m_ScrRect.width / 2,m_Pos.y + m_ScrRect.height/2 }, 10.f, 10.f);
+}
+
 void Item::Update(float elapsedSec)
 {
-	if (m_IsSpawned and !m_IsPicked)
+	if (m_IsSpawned and !m_IsPicked and m_ItemType != ItemType::pow)
 	{
 		m_Velocity.y -= 500.f * elapsedSec;
 		m_Pos += m_Velocity * elapsedSec;

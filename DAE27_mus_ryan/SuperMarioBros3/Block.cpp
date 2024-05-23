@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "Block.h"
+#include "utils.h"
 
 Texture* Block::m_pSpriteSheet{ nullptr };
 
@@ -16,6 +17,22 @@ void Block::Draw() const
 	m_Item.Draw();
 }
 
+void Block::DrawCollision() const
+{
+	Point2f LeftBottom{ m_LeftBottom };
+	Point2f RightBottom{ m_LeftBottom.x + m_ScrRect.width,m_LeftBottom.y };
+	Point2f LeftTop{ m_LeftBottom.x,m_LeftBottom.y + m_ScrRect.height };
+	Point2f RightTop{ m_LeftBottom.x + m_ScrRect.width,m_LeftBottom.y + m_ScrRect.height };
+
+	utils::DrawLine(Point2f{ LeftTop.x + 1,LeftTop.y }, Point2f{ RightTop.x - 1,RightTop.y },2.f);
+	utils::DrawLine(Point2f{ LeftBottom.x + 1,LeftBottom.y }, Point2f{ RightBottom.x - 1,RightBottom.y });
+	utils::DrawLine(Point2f{ LeftTop.x,LeftTop.y - 2.5f }, Point2f{ LeftBottom.x,LeftBottom.y + 2.5f });
+	utils::DrawLine(Point2f{ RightTop.x,RightTop.y - 2.5f }, Point2f{ RightBottom.x ,RightBottom.y + 2.5f });
+
+	m_Item.DrawCollision();
+	
+}
+
 void Block::Update(float elapsedSec, std::vector<std::vector<Point2f>>& vertices)
 {
 	Animate(elapsedSec);
@@ -23,7 +40,7 @@ void Block::Update(float elapsedSec, std::vector<std::vector<Point2f>>& vertices
 	m_Item.CalcMapCollision(vertices);
 }
 
-void Block::SetIsHit(bool isHit)
+void Block::SetIsHit(bool isHit) noexcept
 {
 	m_IsHit = isHit;
 	if (isHit)
@@ -36,7 +53,7 @@ void Block::SetIsHit(bool isHit)
 	}
 }
 
-void Block::ChangeType(const BlockType& newBlockType)
+void Block::ChangeType(const BlockType& newBlockType) noexcept
 {
 	m_BlockType = newBlockType;
 }
@@ -52,17 +69,17 @@ ItemType Block::PickUpItem(const Point2f& playerpos)
 	return m_Item.PickUp(playerpos);
 }
 
-Block::BlockType Block::GetType() const
+Block::BlockType Block::GetType() const noexcept
 {
 	return m_BlockType;
 }
 
-Point2f Block::GetLeftBottom() const
+Point2f Block::GetLeftBottom() const noexcept
 {
 	return m_LeftBottom;
 }
 
-Rectf Block::GetScrRect() const
+Rectf Block::GetScrRect() const noexcept
 {
 	return m_ScrRect;
 }

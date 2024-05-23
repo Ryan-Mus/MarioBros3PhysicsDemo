@@ -8,14 +8,15 @@ public:
 	explicit Goomba(const Point2f& pos, const Vector2f& velocity);
 
 	virtual void Update(float elapsedSec) override;
+	virtual void DrawCollision()const override;
 	void CalcMapCollision( std::vector<std::vector<Point2f>>& vertices);
 	void Die();
-	Rectf GetCollisionBox()const override;
+	Rectf GetCollisionBox()const noexcept override;
 protected:
 	Vector2f m_Velocity;
 	int m_Frame;
 	float m_AccSec;
 	Rectf m_StartFrame;
-	void Animate(float elapsedSec);
+	virtual void Animate(float elapsedSec);
 };
 

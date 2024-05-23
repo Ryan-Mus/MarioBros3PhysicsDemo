@@ -13,18 +13,19 @@ public:
 	void DrawVectors(const Point2f& pos) const;
 
 	void SetPlayerInput(const Vector2f& playerForce);
+	void SetRadius(float radius) noexcept;
 	Vector2f GetPlayerSpeed() const noexcept;
 	void SetPlayerSpeed(const Vector2f& velocity);
 	void MakeImmune(float time);
 	void UpdateImmune(float elapsedSec);
-	bool GetImmuneState() noexcept;
-	int GetNrLives() noexcept;
+	bool GetImmuneState()const noexcept;
+	int GetNrLives()const noexcept;
 	void AddLife() noexcept;
 
 private:
 	std::vector<std::vector<Point2f>> m_MapVertices;
 	
-	const float m_Radius;
+	float m_Radius;
 	const float m_StatFriction;
 	const float m_DynFriction;
 	const float m_BounceEnemy;

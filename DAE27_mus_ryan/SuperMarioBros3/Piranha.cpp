@@ -1,7 +1,8 @@
 #include "pch.h"
 #include "Piranha.h"
+#include "utils.h"
 
-Piranha::Piranha(const Point2f& pos) :Enemy(EnemyType::Piranha, pos), m_AccSec{}, m_bullet{ Point2f{pos.x + 4,pos.y + 20} }, m_StartPos{ pos },
+Piranha::Piranha(const Point2f& pos) :Enemy(EnemyType::Piranha, pos), m_AccSec{}, m_Bullet{ Point2f{pos.x + 4,pos.y + 20} }, m_StartPos{ pos },
 m_IsMovingUp{ false }, m_IsAimingRight{}, m_IsShooting{ true }
 {
 	m_ScrRect= Rectf{96.f,144.f,16.f,32.f};
@@ -18,8 +19,23 @@ void Piranha::Update(float elapsedSec)
 			if (m_IsMovingUp)m_Pos.y += speed * elapsedSec;
 			else m_Pos.y -= speed * elapsedSec;
 		}
-		m_bullet.Update(elapsedSec);
+		m_Bullet.Update(elapsedSec);
 	}
+}
+
+void Piranha::DrawCollision() const
+{
+	Point2f LeftBottom{ GetCollisionBox().left,GetCollisionBox().bottom };
+	Point2f RightBottom{ GetCollisionBox().left + GetCollisionBox().width,GetCollisionBox().bottom };
+	Point2f LeftTop{ GetCollisionBox().left,GetCollisionBox().bottom + GetCollisionBox().height };
+	Point2f RightTop{ GetCollisionBox().left + GetCollisionBox().width,GetCollisionBox().bottom + GetCollisionBox().height };
+
+	utils::DrawLine(Point2f{ LeftBottom.x + 1,LeftBottom.y }, Point2f{ RightBottom.x - 1,RightBottom.y });
+	utils::DrawLine(Point2f{ LeftTop.x,LeftTop.y - 2.5f }, Point2f{ LeftBottom.x,LeftBottom.y });
+	utils::DrawLine(Point2f{ RightTop.x,RightTop.y - 2.5f }, Point2f{ RightBottom.x ,RightBottom.y });
+	utils::DrawLine(Point2f{ LeftTop.x,LeftTop.y }, Point2f{ RightTop.x,RightTop.y });
+
+	m_Bullet.DrawCollision();
 }
 
 void Piranha::Aim(const Point2f& targetPos)
@@ -31,7 +47,7 @@ void Piranha::Aim(const Point2f& targetPos)
 void Piranha::Draw() const
 {
 	Point2f CenterPos{m_Pos.x+m_ScrRect.width/2,m_Pos.y + m_ScrRect.height / 2 +1};
-	m_bullet.Draw();
+	m_Bullet.Draw();
 	glPushMatrix();
 	if (!m_IsAimingRight)
 	{
@@ -44,9 +60,9 @@ void Piranha::Draw() const
 	Enemy::m_pSpriteSheet->Draw(Rectf{ m_StartPos.x-m_ScrRect.width/2,m_StartPos.y,32.f,32.f}, Rectf{ 309.f,240.f,32.f,32.f });
 }
 
-Point2f Piranha::GetFireballPos() noexcept
+Point2f Piranha::GetFireballPos() const noexcept
 {
-	return m_bullet.GetPos();
+	return m_Bullet.GetPos();
 }
 
 void Piranha::Animate(const Point2f& targetPos)
@@ -86,7 +102,7 @@ void Piranha::Attack(const Point2f& targetPos)
 	if (!m_IsMovingUp and m_AccSec > 0.5f and !m_IsShooting)
 	{
 		m_IsShooting = true;
-		m_bullet.Shoot(Point2f{ m_Pos.x + 4,m_Pos.y + 20 },targetPos);
+		m_Bullet.Shoot(Point2f{ m_Pos.x + 4,m_Pos.y + 20 },targetPos);
 	}
 	if (m_AccSec < 2.0f)
 	{

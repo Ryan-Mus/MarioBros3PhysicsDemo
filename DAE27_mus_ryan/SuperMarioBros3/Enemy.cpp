@@ -12,16 +12,17 @@ void Enemy::Draw() const
 {
 	m_pSpriteSheet->Draw(Rectf{ m_Pos.x,m_Pos.y,m_ScrRect.width,m_ScrRect.height }, m_ScrRect);
 }
+
 Enemy::EnemyType Enemy::GetEnemyType() const
 {
 	return m_EnemyType;
 }
-Rectf Enemy::GetCollisionBox() const
+Rectf Enemy::GetCollisionBox() const noexcept
 {
 	return Rectf(m_Pos.x, m_Pos.y, m_ScrRect.width, m_ScrRect.height);
 }
 
-void Enemy::SetPauze(bool isPauzed)
+void Enemy::SetPauze(bool isPauzed)noexcept
 {
 	m_IsPauzed = isPauzed;
 }
@@ -31,7 +32,7 @@ void Enemy::SetTexture(Texture* spritesheet)
 	m_pSpriteSheet = spritesheet;
 }
 
-bool Enemy::IsAlive()
+bool Enemy::IsAlive()const noexcept
 {
 	return m_IsAlive;
 }

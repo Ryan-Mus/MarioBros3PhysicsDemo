@@ -27,11 +27,8 @@ void Game::Initialize( )
 	float mapHeight{ m_pMapTexture->GetHeight() };
 	
 	m_pBlocks.reserve(40);
-
-	m_pBlocks.push_back(new Block{ Block::BlockType::lucky,ItemType::star,Point2f{176.f,mapHeight - 302.f} });
 	
 	m_pBlocks.push_back(new Block{ Block::BlockType::lucky,ItemType::mushroom,Point2f{576.f,mapHeight - 352.f}});
-
 	m_pBlocks.push_back(new Block{ Block::BlockType::coin,ItemType::empty,Point2f{1056.f,mapHeight - 303.f} });
 	m_pBlocks.push_back(new Block{ Block::BlockType::coin,ItemType::empty,Point2f{1072.f,mapHeight - 303.f} });
 	m_pBlocks.push_back(new Block{ Block::BlockType::coin,ItemType::empty,Point2f{1088.f,mapHeight - 352.f} });
@@ -48,12 +45,24 @@ void Game::Initialize( )
 	m_pBlocks.push_back(new Block{ Block::BlockType::note,ItemType::empty,Point2f{1856.f,mapHeight - 320.f} });
 	m_pBlocks.push_back(new Block{ Block::BlockType::note,ItemType::empty,Point2f{1904.f,mapHeight - 304.f} });
 	m_pBlocks.push_back(new Block{ Block::BlockType::lucky,ItemType::star,Point2f{2128.f,mapHeight - 352.f} });
-
 	
 	m_pEnemies.reserve(40);
-	m_pEnemies.push_back(new Goomba{ Point2f{20.f,550.f},Vector2f{40.f,0.f} });
-	m_pEnemies.push_back(new Piranha{ Point2f{40.f,550.f} });
-	m_pEnemies.push_back(new Paragoomba{ Point2f{30.f,550.f},Vector2f{50.f,0.f} });
+	m_pEnemies.push_back(new Goomba{ Point2f{600.f,mapHeight-400.f},Vector2f{-35.f,0.f} });
+	m_pEnemies.push_back(new Goomba{ Point2f{1320.f,mapHeight - 360.f},Vector2f{-35.f,0.f} });
+	m_pEnemies.push_back(new Goomba{ Point2f{1360.f,mapHeight - 290.f},Vector2f{-35.f,0.f} });
+	m_pEnemies.push_back(new Goomba{ Point2f{1740.f,mapHeight - 390.f},Vector2f{-35.f,0.f} });
+	m_pEnemies.push_back(new Goomba{ Point2f{1700.f,mapHeight - 355.f},Vector2f{-35.f,0.f} });
+	m_pEnemies.push_back(new Goomba{ Point2f{2020.f,mapHeight - 400.f},Vector2f{-35.f,0.f} });
+
+	m_pEnemies.push_back(new Paragoomba{ Point2f{940.f,mapHeight - 350.f},Vector2f{-35.f,0.f} });
+	m_pEnemies.push_back(new Paragoomba{ Point2f{1570.f,mapHeight - 335.f},Vector2f{-35.f,0.f} });
+	m_pEnemies.push_back(new Paragoomba{ Point2f{2600.f,mapHeight - 415.f},Vector2f{-35.f,0.f} });
+
+
+	m_pEnemies.push_back(new Piranha{ Point2f{1191.f,mapHeight - 304.f} });
+	m_pEnemies.push_back(new Piranha{ Point2f{1768.f,mapHeight - 384.f} });
+	m_pEnemies.push_back(new Piranha{ Point2f{2072.f,mapHeight - 400.f} });
+	
 }
 
 void Game::InitTextures()
@@ -86,27 +95,30 @@ void Game::Cleanup( )
 
 void Game::Update( float elapsedSec )
 {
-	const Uint8 *pStates = SDL_GetKeyboardState( nullptr );
-	m_pPlayer->Update(elapsedSec,  pStates, m_pBlocks,m_pEnemies);
-	for (Block* blocks : m_pBlocks)
+	if (!m_IsPauzed)
 	{
-		blocks->Update(elapsedSec,m_MapVertices);
-		
-	}
-	for (Enemy* enemies : m_pEnemies)
-	{
-		enemies->Update(elapsedSec);
-		if (enemies->GetEnemyType() == Enemy::EnemyType::Goomba)
+		const Uint8* pStates = SDL_GetKeyboardState(nullptr);
+		m_pPlayer->Update(elapsedSec, pStates, m_pBlocks, m_pEnemies);
+		for (Block* blocks : m_pBlocks)
 		{
-			static_cast<Goomba*>(enemies)->CalcMapCollision(m_MapVertices);
+			blocks->Update(elapsedSec, m_MapVertices);
+
 		}
-		if (enemies->GetEnemyType() == Enemy::EnemyType::Piranha)
+		for (Enemy* enemies : m_pEnemies)
 		{
-			static_cast<Piranha*>(enemies)->Aim(m_pPlayer->GetPos());
-		}
-		if (enemies->GetEnemyType() == Enemy::EnemyType::Paragoomba)
-		{
-			static_cast<Paragoomba*>(enemies)->CalcMapCollision(m_MapVertices);
+			enemies->Update(elapsedSec);
+			if (enemies->GetEnemyType() == Enemy::EnemyType::Goomba)
+			{
+				static_cast<Goomba*>(enemies)->CalcMapCollision(m_MapVertices);
+			}
+			if (enemies->GetEnemyType() == Enemy::EnemyType::Piranha)
+			{
+				static_cast<Piranha*>(enemies)->Aim(m_pPlayer->GetPos());
+			}
+			if (enemies->GetEnemyType() == Enemy::EnemyType::Paragoomba)
+			{
+				static_cast<Paragoomba*>(enemies)->CalcMapCollision(m_MapVertices);
+			}
 		}
 	}
 	
@@ -116,14 +128,8 @@ void Game::Draw() const
 {
 	ClearBackground();
 	
-	utils::SetColor(Color4f{ 1.f,0.f,0.f,1.f });
-	
 		m_pCamera->Aim(m_pMapTexture->GetWidth(), m_pMapTexture->GetHeight()/2, m_pPlayer->GetPos());
 		m_pMapTexture->Draw();
-		for (std::vector<Point2f> vertices : m_MapVertices)
-		{
-			utils::DrawPolygon(vertices,false);
-		}
 		for (Block* blocks : m_pBlocks)
 		{
 			blocks->Draw();
@@ -133,11 +139,30 @@ void Game::Draw() const
 			enemies->Draw();
 		}
 		m_pPlayer->Draw();
+		if (m_pPlayer->IsDebugging())
+		{
+			utils::SetColor(Color4f{ 1.f,0.f,0.f,1.f });
+			for (std::vector<Point2f> vertices : m_MapVertices)
+			{
+				utils::DrawPolygon(vertices, false);
+			}
+			for (Block* blocks : m_pBlocks)
+			{
+				blocks->DrawCollision();
+			}
+			for (Enemy* enemies : m_pEnemies)
+			{
+				enemies->DrawCollision();
+			}
+		}
 		m_pCamera->Reset();
 }
 void Game::ProcessKeyDownEvent( const SDL_KeyboardEvent & e )
 {
-	//std::cout << "KEYDOWN event: " << e.keysym.sym << std::endl;
+	if (e.keysym.sym == SDLK_p)
+	{
+		m_IsPauzed = !m_IsPauzed;
+	}
 }
 
 void Game::ProcessKeyUpEvent( const SDL_KeyboardEvent& e )

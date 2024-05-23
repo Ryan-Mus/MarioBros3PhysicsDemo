@@ -7,10 +7,11 @@ public:
 	explicit Fireball(const Point2f& pos);
 
 	void Draw() const;
+	void DrawCollision() const;
 	void Update(float elapsedSec);
 	void Shoot(const Point2f& spawnPoint, const Point2f& target);
 
-	Point2f GetPos() noexcept;
+	Point2f GetPos()const noexcept;
 	void SetTexture(Texture* texture);
 private:
 	Point2f m_Pos;

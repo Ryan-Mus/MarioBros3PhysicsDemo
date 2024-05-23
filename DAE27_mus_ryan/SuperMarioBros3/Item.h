@@ -17,9 +17,10 @@ class Item
 	
 public:
 	
-	Item(const ItemType& itemType,const Point2f& pos);
+	explicit Item(const ItemType& itemType,const Point2f& pos);
 
 	void Draw() const;
+	void DrawCollision() const;
 	void Update(float elapsedSec);
 	void CalcMapCollision(std::vector<std::vector<Point2f>>& vertices);
 	ItemType PickUp(const Point2f& playerPos);

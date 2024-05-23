@@ -37,6 +37,8 @@ private:
 	Camera* m_pCamera;
 	Mario* m_pPlayer;
 	TextureManager* m_pTextureManager;
+
+	bool m_IsPauzed{ false };
 	// FUNCTIONS
 	void Initialize();
 	void InitTextures();

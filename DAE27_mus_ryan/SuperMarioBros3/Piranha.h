@@ -8,11 +8,12 @@ public:
 	
 
 	virtual void Update(float elapsedSec) override;
+	virtual void DrawCollision()const override;
 	void Aim(const Point2f& targetPos);
 	virtual void Draw() const override;
-	Point2f GetFireballPos() noexcept;
+	Point2f GetFireballPos() const noexcept;
 private:
-	Fireball m_bullet;
+	Fireball m_Bullet;
 	float m_AccSec;
 	bool m_IsAimingRight;
 	bool m_IsShooting;

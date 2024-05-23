@@ -52,14 +52,14 @@ bool Physics::CalcCollision(const Point2f& pos, const std::vector<Block*>& block
 
 void Physics::UpdatePos(Point2f& pos, float elapsedSec)
 {
-    std::cout << "Force: " << GetTotalForce() << std::endl;
+    //std::cout << "Force: " << GetTotalForce() << std::endl;
     float maxSpeedX{ 125.f };
     if(GetTotalForce().SquaredLength() > 100.f)
     {
         m_Velocity += GetTotalForce() / m_Mass * elapsedSec;
         if(abs(m_Velocity.x) > maxSpeedX) m_Velocity.x = std::copysign(maxSpeedX, m_Velocity.x);
     }
-    if (m_Velocity.SquaredLength() < 0.0f)
+    if (m_Velocity.SquaredLength() <= 0.f)
     {
         m_Velocity = Vector2f{ 0,0 };
     }
@@ -87,6 +87,11 @@ void Physics::DrawVectors(const Point2f& pos) const
 void Physics::SetPlayerInput(const Vector2f& playerForce)
 {
     m_vPlayerInput = playerForce;
+}
+
+void Physics::SetRadius(float radius) noexcept
+{
+    m_Radius = radius;
 }
 
 Vector2f Physics::GetPlayerSpeed() const noexcept
@@ -117,12 +122,12 @@ void Physics::UpdateImmune(float elapsedSec)
     }
 }
 
-bool Physics::GetImmuneState() noexcept
+bool Physics::GetImmuneState()const noexcept
 {
     return m_IsImmune;
 }
 
-int Physics::GetNrLives() noexcept
+int Physics::GetNrLives()const noexcept
 {
     return m_Lives;
 }
@@ -446,7 +451,7 @@ bool Physics::HandleEnemyCollision(const Point2f& pos, const std::vector<Enemy*>
                     LoseLife();
                     //std::cout << "you got hit\n";
                 }
-                if (utils::GetDistance(pos, static_cast<Piranha*>(enemies)->GetFireballPos()) < 8.f)
+                if (utils::GetDistance(pos, static_cast<Piranha*>(enemies)->GetFireballPos()) < (m_Radius+1.f))
                 {
                     LoseLife();
                 }

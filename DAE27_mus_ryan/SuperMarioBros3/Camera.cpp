@@ -32,7 +32,7 @@ void Camera::Aim(float levelW, float levelH, const Point2f& trackCenter)
 	glTranslatef(-bottomleft.x, -bottomleft.y,0);
 }
 
-Point2f Camera::Reset()
+Point2f Camera::Reset() noexcept
 {
 	glPopMatrix();
 	return Point2f{ m_ScreenHeight,m_ScreenWidth };

@@ -21,6 +21,18 @@ void Goomba::Update(float elapsedSec)
 		Animate(elapsedSec);
 	}
 }
+void Goomba::DrawCollision() const
+{
+	Point2f LeftBottom{ GetCollisionBox().left,GetCollisionBox().bottom };
+	Point2f RightBottom{ GetCollisionBox().left + GetCollisionBox().width,GetCollisionBox().bottom };
+	Point2f LeftTop{ GetCollisionBox().left,GetCollisionBox().bottom + GetCollisionBox().height };
+	Point2f RightTop{ GetCollisionBox().left + GetCollisionBox().width,GetCollisionBox().bottom + GetCollisionBox().height };
+
+	utils::DrawLine(Point2f{ LeftBottom.x + 1,LeftBottom.y }, Point2f{ RightBottom.x - 1,RightBottom.y });
+	utils::DrawLine(Point2f{ LeftTop.x,LeftTop.y - 2.5f }, Point2f{ LeftBottom.x,LeftBottom.y });
+	utils::DrawLine(Point2f{ RightTop.x,RightTop.y - 2.5f }, Point2f{ RightBottom.x ,RightBottom.y });
+	utils::DrawLine(Point2f{ LeftTop.x,LeftTop.y }, Point2f{ RightTop.x,RightTop.y });
+}
 void Goomba::CalcMapCollision(std::vector<std::vector<Point2f>>& vertices)
 {
 	Point2f rayDownLeft1{m_Pos.x,m_Pos.y+m_ScrRect.height/2};
@@ -77,7 +89,7 @@ void Goomba::Die()
 	m_Velocity = Vector2f{ 0.f,80.f };
 }
 
-Rectf Goomba::GetCollisionBox() const
+Rectf Goomba::GetCollisionBox() const noexcept
 {
 	return Enemy::GetCollisionBox();
 }
