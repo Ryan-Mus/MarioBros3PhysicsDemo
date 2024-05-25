@@ -4,6 +4,7 @@
 #include <iostream>
 #include "Paragoomba.h"
 #include "Piranha.h"
+#include "SoundManager.h"
 
 Physics::Physics(const std::vector<std::vector<Point2f>>& mapVertices):
     m_MapVertices{mapVertices}, m_Mass{1},m_BounceEnemy{0.5f},m_DynFriction{0.4f},m_StatFriction{0.5f},m_CollisionCounter{},m_Lives{2},
@@ -208,6 +209,14 @@ void Physics::Bounce(float bounceFactor)
 void Physics::LoseLife()
 {
     m_Lives--;
+    if (m_Lives > 0)
+    {
+        SoundManager::getInstance().PlayEffect(SoundManager::SoundEffects::powerDown);
+    }
+    if (m_Lives == 0)
+    {
+        SoundManager::getInstance().PlayEffect(SoundManager::SoundEffects::lost);
+    }
     MakeImmune(3.f);
 }
 
@@ -232,6 +241,7 @@ bool Physics::HandleBlockCollision(const Point2f& pos, const std::vector<Block*>
             if (utils::GetDistance(pos, Point2f{ (LeftBottom.x + RightTop.x) / 2,(LeftBottom.y + RightTop.y) / 2 }) < 16.f)
             {
                 blocks[i]->ChangeType(Block::BlockType::none);
+                SoundManager::getInstance().PlayEffect(SoundManager::SoundEffects::coin);
             }
             break;
         case Block::BlockType::brick:
@@ -399,6 +409,7 @@ bool Physics::HandleEnemyCollision(const Point2f& pos, const std::vector<Enemy*>
                 {
                     Bounce(0.7f);
                     static_cast<Goomba*>(enemies)->Die();
+                    SoundManager::getInstance().PlayEffect(SoundManager::SoundEffects::stomp);
                     m_CollisionCounter++;
                     //std::cout << "Goomba killed\n";
                 }
@@ -427,6 +438,7 @@ bool Physics::HandleEnemyCollision(const Point2f& pos, const std::vector<Enemy*>
                 {
                     Bounce(0.7f);
                     static_cast<Paragoomba*>(enemies)->Hit();
+                    SoundManager::getInstance().PlayEffect(SoundManager::SoundEffects::stomp);
                     m_CollisionCounter++;
                     //std::cout << "Goomba killed\n";
                 }

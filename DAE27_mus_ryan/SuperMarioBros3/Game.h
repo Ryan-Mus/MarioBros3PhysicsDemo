@@ -8,6 +8,7 @@
 #include "Block.h"
 #include "Enemy.h"
 #include "TextureManager.h"
+#include "SoundManager.h"
 class Game : public BaseGame
 {
 public:

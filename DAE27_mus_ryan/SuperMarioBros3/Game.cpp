@@ -19,7 +19,9 @@ Game::~Game( )
 void Game::Initialize( )
 {
 	InitTextures();
-	
+
+	SoundManager::getInstance().PlayBackground();
+
 	m_pCamera = new Camera{GetViewPort().width,GetViewPort().height};
 	SVGParser::GetVerticesFromSvgFile("Stage 1-2.svg", m_MapVertices);
 	m_pPlayer = new Mario{Point2f{20.f,500.f},m_MapVertices , m_pTextureManager->GetTexture(SpriteSheet::mario)};
@@ -102,7 +104,6 @@ void Game::Update( float elapsedSec )
 		for (Block* blocks : m_pBlocks)
 		{
 			blocks->Update(elapsedSec, m_MapVertices);
-
 		}
 		for (Enemy* enemies : m_pEnemies)
 		{
@@ -162,6 +163,14 @@ void Game::ProcessKeyDownEvent( const SDL_KeyboardEvent & e )
 	if (e.keysym.sym == SDLK_p)
 	{
 		m_IsPauzed = !m_IsPauzed;
+		if (m_IsPauzed)
+		{
+			SoundManager::getInstance().PauzeAll();
+		}
+		else
+		{
+			SoundManager::getInstance().ResumeAll();
+		}
 	}
 }
 

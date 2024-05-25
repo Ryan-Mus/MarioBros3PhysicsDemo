@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "Mario.h"
 #include <iostream>
+#include "SoundManager.h"
 
 Mario::Mario(const Point2f& startPos, const std::vector<std::vector<Point2f>>& Vertices, Texture* spritesheet) :
 	m_PlayerForce{}, m_CenterPos{ startPos }, m_IsRight{}, m_IsGrounded{ false }, m_FrameNr{}, m_AccJumpSec{}, m_InvincibleTime{}, m_DebugMode{ false },
@@ -278,6 +279,7 @@ void Mario::HandlePlayerInput(const Uint8* pStates, float elapsedSec)
 		if (m_IsGrounded)
 		{
 			m_CenterPos.y++;
+			SoundManager::getInstance().PlayEffect(SoundManager::SoundEffects::jump);
 			m_Physics.SetPlayerSpeed(Vector2f{ m_Physics.GetPlayerSpeed().x,140.f });
 			m_IsGrounded = false;
 		}
@@ -286,7 +288,7 @@ void Mario::HandlePlayerInput(const Uint8* pStates, float elapsedSec)
 			m_Physics.SetPlayerSpeed(Vector2f{ m_Physics.GetPlayerSpeed().x,170.f });
 		}
 
-		std::cout << m_AccJumpSec << std::endl;
+		//std::cout << m_AccJumpSec << std::endl;
 	}
 	else
 	{
@@ -359,10 +361,12 @@ void Mario::UpdateState(float elapsedSec, const std::vector<Block*>& blocks)
 			{
 				m_Physics.AddLife();
 				m_MarioType = MarioType::big;
+				SoundManager::getInstance().PlayEffect(SoundManager::SoundEffects::powerUp);
 			}
 			break;
 		case ItemType::star:
 			m_Physics.MakeImmune(10);
+			SoundManager::getInstance().PlayEffect(SoundManager::SoundEffects::powerUp);
 			break;
 		case ItemType::pow:
 			for (int j{}; j < blocks.size(); j++)
@@ -378,10 +382,13 @@ void Mario::UpdateState(float elapsedSec, const std::vector<Block*>& blocks)
 			{
 				m_MarioType = MarioType::leaf;
 				m_Physics.AddLife();
+				SoundManager::getInstance().PlayEffect(SoundManager::SoundEffects::powerUp);
+
 			}
 			else
 			{
 				m_Physics.AddLife();
+				SoundManager::getInstance().PlayEffect(SoundManager::SoundEffects::powerUp);
 			}
 			break;
 		case ItemType::empty:
