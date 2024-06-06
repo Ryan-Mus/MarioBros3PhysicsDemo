@@ -10,6 +10,7 @@ enum class SpriteSheet
 	blocks,
 	items,
 	titlescreen,
+	UI
 };
 
 class TextureManager
@@ -32,5 +33,6 @@ private:
 	Texture* m_Blocks;
 	Texture* m_Items;
 	Texture* m_TitleScreen;
+	Texture* m_UI;
 };
 

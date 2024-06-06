@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "Game.h"
+#include "UI.h"
 #include "utils.h"
 #include "Goomba.h"
 #include "Piranha.h"
@@ -21,6 +22,7 @@ void Game::Initialize( )
 	InitTextures();
 
 	SoundManager::getInstance().PlayBackground();
+	UI::getInstance().SetTexturse(m_pTextureManager->GetTexture(SpriteSheet::UI));
 
 	m_pCamera = new Camera{GetViewPort().width,GetViewPort().height};
 	SVGParser::GetVerticesFromSvgFile("Stage 1-2.svg", m_MapVertices);
@@ -93,6 +95,8 @@ void Game::Cleanup( )
 		delete enemies;
 	}
 	delete m_pTextureManager;
+	m_pBlocks.clear();
+	m_pEnemies.clear();
 }
 
 void Game::Update( float elapsedSec )
@@ -121,6 +125,18 @@ void Game::Update( float elapsedSec )
 				static_cast<Paragoomba*>(enemies)->CalcMapCollision(m_MapVertices);
 			}
 		}
+		UI::getInstance().Update(elapsedSec);
+		if (!m_pPlayer->IsAlive() or m_pPlayer->GetPos().y < -10)
+		{
+			DeathAccSec += elapsedSec;
+			if (DeathAccSec > 5.f)
+			{
+				DeathAccSec = 0.f;
+				UI::getInstance().Reset();
+				Cleanup();
+				Initialize();
+			}
+		}
 	}
 	
 }
@@ -129,7 +145,7 @@ void Game::Draw() const
 {
 	ClearBackground();
 	
-		m_pCamera->Aim(m_pMapTexture->GetWidth(), m_pMapTexture->GetHeight()/2, m_pPlayer->GetPos());
+	m_pCamera->Aim(m_pMapTexture->GetWidth(), m_pMapTexture->GetHeight() / 2, m_pPlayer->GetPos());
 		m_pMapTexture->Draw();
 		for (Block* blocks : m_pBlocks)
 		{
@@ -156,7 +172,18 @@ void Game::Draw() const
 				enemies->DrawCollision();
 			}
 		}
-		m_pCamera->Reset();
+		UI::getInstance().DrawPopUp();
+	m_pCamera->Reset();
+	UI::getInstance().DrawUI();
+	if (m_IsPauzed)
+	{
+		UI::getInstance().DrawPauze();
+	}
+	if (!m_pPlayer->IsAlive() or m_pPlayer->GetPos().y < -10)
+	{
+		Texture GameOver{ "Game Over", "font.ttf",50,Color4f{1.f,0.f,0.f,1.f} };
+		GameOver.Draw(Rectf{ (GetViewPort().width - GameOver.GetWidth()) / 2,GetViewPort().height / 2,GameOver.GetWidth(),GameOver.GetHeight() });
+	}
 }
 void Game::ProcessKeyDownEvent( const SDL_KeyboardEvent & e )
 {

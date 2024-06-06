@@ -10,6 +10,7 @@ TextureManager::TextureManager()
 	m_Blocks = new Texture{ "Stage Tiles.png" };
 	m_Items = new Texture{ "Items.png" };
 	m_TitleScreen = new Texture{ "Title Screen.png" };
+	m_UI = new Texture{ "UI.png" };
 }
 
 TextureManager::~TextureManager()
@@ -21,6 +22,7 @@ TextureManager::~TextureManager()
 	delete m_Blocks;
 	delete m_Items;
 	delete m_TitleScreen;
+	delete m_UI;
 }
 
 Texture* TextureManager::GetTexture(const SpriteSheet& spritesheet)
@@ -47,6 +49,9 @@ Texture* TextureManager::GetTexture(const SpriteSheet& spritesheet)
 		break;
 	case SpriteSheet::titlescreen:
 		return m_TitleScreen;
+		break;
+	case SpriteSheet::UI:
+		return m_UI;
 		break;
 	}
 	return nullptr;

@@ -9,7 +9,7 @@ public:
 	explicit Physics(const std::vector<std::vector<Point2f>>& mapVertices);
 
 	bool CalcCollision(const Point2f& pos, const std::vector<Block*>& blocks, const std::vector<Enemy*>& enemies);
-	void UpdatePos(Point2f& pos, float elapsedSec);
+	void UpdateVelocity(Point2f& pos, float elapsedSec);
 	void DrawVectors(const Point2f& pos) const;
 
 	void SetPlayerInput(const Vector2f& playerForce);

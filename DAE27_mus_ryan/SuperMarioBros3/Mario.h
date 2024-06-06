@@ -31,6 +31,8 @@ public:
 	void Draw() const;
 	void Update(float elapsedSec, const Uint8* pStates, const std::vector<Block*>& blocks, const std::vector<Enemy*>& Enemy);
 	bool IsDebugging()const noexcept;
+
+	bool IsAlive() noexcept;
 	
 	Point2f GetPos()const noexcept;
 private:

@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "Goomba.h"
 #include "utils.h"
+#include "UI.h"
 #include <iostream>
 
 Goomba::Goomba(const Point2f& pos, const Vector2f& velocity): Enemy(EnemyType::Goomba,pos), m_Velocity{velocity},m_Frame{}
@@ -87,6 +88,7 @@ void Goomba::Die()
 {
 	m_IsAlive = false;
 	m_Velocity = Vector2f{ 0.f,80.f };
+	UI::getInstance().Score(m_Pos,100);
 }
 
 Rectf Goomba::GetCollisionBox() const noexcept

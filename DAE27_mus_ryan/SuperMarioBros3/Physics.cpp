@@ -5,6 +5,7 @@
 #include "Paragoomba.h"
 #include "Piranha.h"
 #include "SoundManager.h"
+#include "UI.h"
 
 Physics::Physics(const std::vector<std::vector<Point2f>>& mapVertices):
     m_MapVertices{mapVertices}, m_Mass{1},m_BounceEnemy{0.5f},m_DynFriction{0.4f},m_StatFriction{0.5f},m_CollisionCounter{},m_Lives{2},
@@ -51,7 +52,7 @@ bool Physics::CalcCollision(const Point2f& pos, const std::vector<Block*>& block
     return groundCollision;
 }
 
-void Physics::UpdatePos(Point2f& pos, float elapsedSec)
+void Physics::UpdateVelocity(Point2f& pos, float elapsedSec)
 {
     //std::cout << "Force: " << GetTotalForce() << std::endl;
     float maxSpeedX{ 125.f };
@@ -242,6 +243,7 @@ bool Physics::HandleBlockCollision(const Point2f& pos, const std::vector<Block*>
             {
                 blocks[i]->ChangeType(Block::BlockType::none);
                 SoundManager::getInstance().PlayEffect(SoundManager::SoundEffects::coin);
+                UI::getInstance().AddCoin();
             }
             break;
         case Block::BlockType::brick:

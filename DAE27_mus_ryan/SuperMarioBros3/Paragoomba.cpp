@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "Paragoomba.h"
+#include "UI.h"
 #include <iostream>
 Paragoomba::Paragoomba(const Point2f& pos, const Vector2f& velocity) :Goomba{ pos,velocity }
 , m_Lives{ 2 }, m_JumpTime{}, m_CanJump{true},m_WingScrRect{ Rectf{ 135.f,1.f,9.f,14.f } }, m_AccSec{}
@@ -61,7 +62,9 @@ void Paragoomba::Hit()
 	if (m_Lives <= 0)
 	{
 		Die();
+		return;
 	}
+	UI::getInstance().Score(m_Pos, 100);
 	//std::cout << "Paragoomba hit: " << m_Lives << " lives\n";
 }
 

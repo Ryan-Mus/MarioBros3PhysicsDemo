@@ -44,13 +44,22 @@ void Mario::Update(float elapsedSec,  const Uint8* pStates, const std::vector<Bl
 	UpdateState(elapsedSec,blocks);
 	Animate(elapsedSec);
 	m_IsGrounded = m_Physics.CalcCollision(m_CenterPos,blocks,enemies);
-	m_Physics.UpdatePos(m_CenterPos, elapsedSec);
+	m_Physics.UpdateVelocity(m_CenterPos, elapsedSec);
 
 }
 
 bool Mario::IsDebugging()const noexcept
 {
 	return m_DebugMode;
+}
+
+bool Mario::IsAlive() noexcept
+{
+	if (m_Physics.GetNrLives() > 0)
+	{
+		return true;
+	}
+	return false;
 }
 
 void Mario::Animate(float elapsedSec)
@@ -313,12 +322,6 @@ void Mario::HandlePlayerInput(const Uint8* pStates, float elapsedSec)
 	{
 		m_DebugMode = false;
 	}
-	if (m_CenterPos.y < -10.f)
-	{
-		m_MarioState = MarioState::none;
-		m_CenterPos = Point2f{ 20.f,500.f };
-		m_Physics.SetPlayerSpeed(Vector2f{});
-	}
 	m_Physics.SetPlayerInput(m_PlayerForce);
 }
 
@@ -338,8 +341,6 @@ void Mario::UpdateState(float elapsedSec, const std::vector<Block*>& blocks)
 	{
 	case 0:
 			//reset level
-		std::cout << "you died\n";
-		
 		break;
 	case 1:
 		m_MarioType = MarioType::small;

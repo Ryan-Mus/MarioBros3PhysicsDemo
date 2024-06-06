@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "Item.h"
 #include "utils.h"
+#include "UI.h"
 
 Texture* Item::m_pSpriteSheet{ nullptr };
 int Item::m_InstancesCounter{ 0 };
@@ -23,7 +24,7 @@ Item::Item(const ItemType& itemType, const Point2f& pos) : m_ItemType{ itemType 
 		m_ScrRect = Rectf{55.f,24.f,16.f,16.f};
 		break;
 	case ItemType::empty:
-		m_ScrRect = Rectf{5000.f,5000.f,1.f,1.f};
+		m_IsPicked = true;
 	default:
 		break;
 	}
@@ -115,6 +116,7 @@ ItemType Item::PickUp(const Point2f& playerPos)
 			if (utils::GetDistance(Point2f{ m_Pos.x + m_ScrRect.width / 2,m_Pos.y + m_ScrRect.height / 2 }, playerPos) < 20.f)
 			{
 				m_IsPicked = true;
+				UI::getInstance().Score(m_Pos,1000);
 				return m_ItemType;
 			}
 		}

@@ -40,6 +40,7 @@ private:
 	TextureManager* m_pTextureManager;
 
 	bool m_IsPauzed{ false };
+	float DeathAccSec{};
 	// FUNCTIONS
 	void Initialize();
 	void InitTextures();

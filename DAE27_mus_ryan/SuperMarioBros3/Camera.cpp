@@ -18,14 +18,7 @@ void Camera::Aim(float levelW, float levelH, const Point2f& trackCenter)
 	{
 		bottomleft.x = levelW - m_ScreenWidth/2;
 	}
-	if (trackCenter.y < levelH + m_ScreenHeight / 4)
-	{
-		bottomleft.y = levelH;
-	}
-	if (trackCenter.y > 2*levelH - m_ScreenHeight / 4)
-	{
-		bottomleft.y = 2*levelH - m_ScreenHeight/2;
-	}
+	bottomleft.y = levelH-37.5f;
 	//std::cout << bottomleft.x << " " << bottomleft.y << std::endl;
 	glPushMatrix();
 	glScalef(2.f, 2.f, 2.f);
