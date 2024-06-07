@@ -14,6 +14,7 @@ public:
 
 	void SetPlayerInput(const Vector2f& playerForce);
 	void SetRadius(float radius) noexcept;
+	void SetFriction(float friction) noexcept;
 	Vector2f GetPlayerSpeed() const noexcept;
 	void SetPlayerSpeed(const Vector2f& velocity);
 	void MakeImmune(float time);
@@ -26,9 +27,8 @@ private:
 	std::vector<std::vector<Point2f>> m_MapVertices;
 	
 	float m_Radius;
-	const float m_StatFriction;
-	const float m_DynFriction;
-	const float m_BounceEnemy;
+	float m_DynFriction;
+	float m_StatFriction;
 	const float m_Mass;
 
 	int m_CollisionCounter;

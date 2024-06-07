@@ -4,6 +4,7 @@
 #include "utils.h"
 #include "Goomba.h"
 #include "Piranha.h"
+#include <fstream>
 #include "Paragoomba.h"
 #include "TextureManager.h"
 Game::Game( const Window& window ) 
@@ -17,6 +18,8 @@ Game::~Game( )
 	Cleanup( );
 }
 
+
+
 void Game::Initialize( )
 {
 	InitTextures();
@@ -28,45 +31,10 @@ void Game::Initialize( )
 	SVGParser::GetVerticesFromSvgFile("Stage 1-2.svg", m_MapVertices);
 	m_pPlayer = new Mario{Point2f{20.f,500.f},m_MapVertices , m_pTextureManager->GetTexture(SpriteSheet::mario)};
 
-	float mapHeight{ m_pMapTexture->GetHeight() };
-	
 	m_pBlocks.reserve(40);
 	
-	m_pBlocks.push_back(new Block{ Block::BlockType::lucky,ItemType::mushroom,Point2f{576.f,mapHeight - 352.f}});
-	m_pBlocks.push_back(new Block{ Block::BlockType::coin,ItemType::empty,Point2f{1056.f,mapHeight - 303.f} });
-	m_pBlocks.push_back(new Block{ Block::BlockType::coin,ItemType::empty,Point2f{1072.f,mapHeight - 303.f} });
-	m_pBlocks.push_back(new Block{ Block::BlockType::coin,ItemType::empty,Point2f{1088.f,mapHeight - 352.f} });
-	m_pBlocks.push_back(new Block{ Block::BlockType::coin,ItemType::empty,Point2f{1104.f,mapHeight - 352.f} });
-	m_pBlocks.push_back(new Block{ Block::BlockType::coin,ItemType::empty,Point2f{1120.f,mapHeight - 352.f} });
-	m_pBlocks.push_back(new Block{ Block::BlockType::coin,ItemType::empty,Point2f{1120.f,mapHeight - 288.f} });
-	m_pBlocks.push_back(new Block{ Block::BlockType::coin,ItemType::empty,Point2f{1136.f,mapHeight - 288.f} });
-	m_pBlocks.push_back(new Block{ Block::BlockType::coin,ItemType::empty,Point2f{1152.f,mapHeight - 288.f} });
-	m_pBlocks.push_back(new Block{ Block::BlockType::brick,ItemType::empty,Point2f{1184.f,mapHeight - 384.f} });
-	m_pBlocks.push_back(new Block{ Block::BlockType::brick,ItemType::pow,Point2f{1200.f,mapHeight - 384.f} });
-	m_pBlocks.push_back(new Block{ Block::BlockType::note,ItemType::empty,Point2f{1488.f,mapHeight - 288.f} });
-	m_pBlocks.push_back(new Block{ Block::BlockType::note,ItemType::leaf,Point2f{1536.f,mapHeight - 288.f} });
-	m_pBlocks.push_back(new Block{ Block::BlockType::note,ItemType::empty,Point2f{1808.f,mapHeight - 336.f} });
-	m_pBlocks.push_back(new Block{ Block::BlockType::note,ItemType::empty,Point2f{1856.f,mapHeight - 320.f} });
-	m_pBlocks.push_back(new Block{ Block::BlockType::note,ItemType::empty,Point2f{1904.f,mapHeight - 304.f} });
-	m_pBlocks.push_back(new Block{ Block::BlockType::lucky,ItemType::star,Point2f{2128.f,mapHeight - 352.f} });
-	
-	m_pEnemies.reserve(40);
-	m_pEnemies.push_back(new Goomba{ Point2f{600.f,mapHeight-400.f},Vector2f{-35.f,0.f} });
-	m_pEnemies.push_back(new Goomba{ Point2f{1320.f,mapHeight - 360.f},Vector2f{-35.f,0.f} });
-	m_pEnemies.push_back(new Goomba{ Point2f{1360.f,mapHeight - 290.f},Vector2f{-35.f,0.f} });
-	m_pEnemies.push_back(new Goomba{ Point2f{1740.f,mapHeight - 390.f},Vector2f{-35.f,0.f} });
-	m_pEnemies.push_back(new Goomba{ Point2f{1700.f,mapHeight - 355.f},Vector2f{-35.f,0.f} });
-	m_pEnemies.push_back(new Goomba{ Point2f{2020.f,mapHeight - 400.f},Vector2f{-35.f,0.f} });
-
-	m_pEnemies.push_back(new Paragoomba{ Point2f{940.f,mapHeight - 350.f},Vector2f{-35.f,0.f} });
-	m_pEnemies.push_back(new Paragoomba{ Point2f{1570.f,mapHeight - 335.f},Vector2f{-35.f,0.f} });
-	m_pEnemies.push_back(new Paragoomba{ Point2f{2600.f,mapHeight - 415.f},Vector2f{-35.f,0.f} });
-
-
-	m_pEnemies.push_back(new Piranha{ Point2f{1191.f,mapHeight - 304.f} });
-	m_pEnemies.push_back(new Piranha{ Point2f{1768.f,mapHeight - 384.f} });
-	m_pEnemies.push_back(new Piranha{ Point2f{2072.f,mapHeight - 400.f} });
-	
+	GetBlocksFromCSVFile("blocks.csv", m_pBlocks);
+	GetEnemiesFromCSVFile("enemies.csv", m_pEnemies);
 }
 
 void Game::InitTextures()
@@ -79,6 +47,156 @@ void Game::InitTextures()
 	enemy.SetTexture(m_pTextureManager->GetTexture(SpriteSheet::enemies));
 	Fireball fireball{ Point2f{} };
 	fireball.SetTexture(m_pTextureManager->GetTexture(SpriteSheet::fireball));
+}
+
+bool Game::GetBlocksFromCSVFile(const std::string& filePath, std::vector<Block*>& blockVector)
+{
+	std::ifstream cvsStream(filePath.c_str());
+
+	if (!cvsStream)
+	{
+		std::cerr << "Game::GetBlocksFromCSVFile(..), failed to load blocks from file " << filePath << std::endl;
+		return false;
+	}
+	std::string cvsLine;
+	std::string cvsValue;
+
+	getline(cvsStream, cvsLine);
+
+	while (!cvsStream.eof())
+	{
+		Block::BlockType blockType{};
+		ItemType itemType{};
+		Point2f pos{};
+
+		getline(cvsStream, cvsLine);
+		std::istringstream lineStream{ cvsLine };
+
+		getline(lineStream, cvsValue, ';');
+
+		if (cvsValue == "coin")
+		{
+			blockType = Block::BlockType::coin;
+		}
+		else if (cvsValue == "brick")
+		{
+			blockType = Block::BlockType::brick;
+		}
+		else if (cvsValue == "note")
+		{
+			blockType = Block::BlockType::note;
+		}
+		else if (cvsValue == "lucky")
+		{
+			blockType = Block::BlockType::lucky;
+		}
+		else if (cvsValue == "empty")
+		{
+			blockType = Block::BlockType::empty;
+		}
+		else
+		{
+			std::cout << "Failed to load correct type of block\n";
+			blockType = Block::BlockType::none;
+		}
+
+		getline(lineStream, cvsValue, ';');
+
+		if (cvsValue == "mushroom")
+		{
+			itemType = ItemType::mushroom;
+		}
+		else if (cvsValue == "star")
+		{
+			itemType = ItemType::star;
+		}
+		else if (cvsValue == "pow")
+		{
+			itemType = ItemType::pow;
+		}
+		else if (cvsValue == "leaf")
+		{
+			itemType = ItemType::leaf;
+		}
+		else if (cvsValue == "empty")
+		{
+			itemType = ItemType::empty;
+		}
+
+		getline(lineStream, cvsValue, ';');
+		pos.x = std::stof(cvsValue);
+		getline(lineStream, cvsValue);
+		pos.y = m_pMapTexture->GetHeight() - std::stof(cvsValue);
+
+		blockVector.push_back(new Block{ blockType,itemType,pos });
+	}
+	return true;
+}
+
+bool Game::GetEnemiesFromCSVFile(const std::string& filePath, std::vector<Enemy*>& enemyVector)
+{
+	std::ifstream cvsStream(filePath.c_str());
+
+	if (!cvsStream)
+	{
+		std::cerr << "Game::GetEnemiesFromCSVFile(..), failed to load enemies from file " << filePath << std::endl;
+		return false;
+	}
+	std::string cvsLine;
+	std::string cvsValue;
+
+	getline(cvsStream, cvsLine);
+
+	while (!cvsStream.eof())
+	{
+		Point2f pos{};
+		Vector2f velocity{};
+
+		getline(cvsStream, cvsLine);
+		std::istringstream lineStream{ cvsLine };
+
+		getline(lineStream, cvsValue, ';');
+
+		if (cvsValue == "goomba")
+		{
+			getline(lineStream, cvsValue, ';');
+			pos.x = std::stof(cvsValue);
+			getline(lineStream, cvsValue, ';');
+			pos.y = m_pMapTexture->GetHeight() - std::stof(cvsValue);
+			getline(lineStream, cvsValue, ';');
+			velocity.x = std::stof(cvsValue);
+			getline(lineStream, cvsValue);
+			velocity.y = std::stof(cvsValue);
+
+			enemyVector.push_back(new Goomba{ pos,velocity });
+		}
+		else if (cvsValue == "paragoomba")
+		{
+			getline(lineStream, cvsValue, ';');
+			pos.x = std::stof(cvsValue);
+			getline(lineStream, cvsValue, ';');
+			pos.y = m_pMapTexture->GetHeight() - std::stof(cvsValue);
+			getline(lineStream, cvsValue, ';');
+			velocity.x = std::stof(cvsValue);
+			getline(lineStream, cvsValue);
+			velocity.y = std::stof(cvsValue);
+
+			enemyVector.push_back(new Paragoomba{ pos,velocity });
+		}
+		else if (cvsValue == "piranha")
+		{
+			getline(lineStream, cvsValue, ';');
+			pos.x = std::stof(cvsValue);
+			getline(lineStream, cvsValue, ';');
+			pos.y = m_pMapTexture->GetHeight() - std::stof(cvsValue);
+			enemyVector.push_back(new Piranha{ pos});
+		}
+		else
+		{
+			std::cout << "Failed to load to correct EnemyType\n";
+		}
+	}
+	return true;
 }
 
 void Game::Cleanup( )
@@ -137,8 +255,13 @@ void Game::Update( float elapsedSec )
 				Initialize();
 			}
 		}
-	}
-	
+		if (utils::IsPointInRect(m_pPlayer->GetPos(), Rectf{2683.f,m_pMapTexture->GetHeight() - 331.f,26,26}))
+		{
+			m_IsCompleted = true;
+			SoundManager::getInstance().StopAll();
+			SoundManager::getInstance().PlayEffect(SoundManager::SoundEffects::victory);
+		}
+	}	
 }
 
 void Game::Draw() const
@@ -184,6 +307,12 @@ void Game::Draw() const
 		Texture GameOver{ "Game Over", "font.ttf",50,Color4f{1.f,0.f,0.f,1.f} };
 		GameOver.Draw(Rectf{ (GetViewPort().width - GameOver.GetWidth()) / 2,GetViewPort().height / 2,GameOver.GetWidth(),GameOver.GetHeight() });
 	}
+	if (m_IsCompleted)
+	{
+		m_pTextureManager->GetTexture(SpriteSheet::titlescreen)->Draw(Rectf{ 0.f,0.f,GetViewPort().width,GetViewPort().height },Rectf{ 258.f,0.f,256.f,224.f });
+		Texture Victory{ "Completed", "font.ttf",50,Color4f{0.f,1.f,0.f,1.f} };
+		Victory.Draw(Rectf{ (GetViewPort().width - Victory.GetWidth()) / 2,GetViewPort().height / 2,Victory.GetWidth(),Victory.GetHeight() });
+	}
 }
 void Game::ProcessKeyDownEvent( const SDL_KeyboardEvent & e )
 {
@@ -198,6 +327,14 @@ void Game::ProcessKeyDownEvent( const SDL_KeyboardEvent & e )
 		{
 			SoundManager::getInstance().ResumeAll();
 		}
+	}
+	if (e.keysym.sym == SDLK_u)
+	{
+		SoundManager::getInstance().ChangeVolume(10);
+	}
+	if (e.keysym.sym == SDLK_j)
+	{
+		SoundManager::getInstance().ChangeVolume(-10);
 	}
 }
 

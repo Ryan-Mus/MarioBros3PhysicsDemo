@@ -32,7 +32,13 @@ SoundManager::~SoundManager()
     delete m_Background;
 }
 
-void SoundManager::PauzeAll() 
+void SoundManager::StopAll()
+{
+    m_Background->Stop();
+    m_Jump->StopAll();
+}
+
+void SoundManager::PauzeAll()
 {
     m_Jump->PauseAll();
     m_Background->Pause();
@@ -83,6 +89,11 @@ void SoundManager::PlayEffect(const SoundEffects& effect)
     default:
         break;
     }
+}
+
+void SoundManager::StopBackground()
+{
+    m_Background->Stop();
 }
 
 void SoundManager::PlayBackground() {

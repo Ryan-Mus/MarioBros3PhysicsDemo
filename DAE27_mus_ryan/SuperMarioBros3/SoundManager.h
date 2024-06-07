@@ -18,10 +18,12 @@ public:
 
     static SoundManager& getInstance();
 
+    void StopAll();
     void PauzeAll();
     void ResumeAll();
     void ChangeVolume(int change);
     void PlayEffect(const SoundEffects& effect);
+    void StopBackground();
     void PlayBackground();
 
 private:

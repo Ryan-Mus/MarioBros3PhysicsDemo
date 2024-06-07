@@ -1,0 +1,18 @@
+Blocktype;Itemtype;Position x;Position y
+lucky;mushroom;576;352
+coin;empty;1056;303
+coin;empty;1072;303
+coin;empty;1088;352
+coin;empty;1104;352
+coin;empty;1120;352
+coin;empty;1120;288
+coin;empty;1136;288
+coin;empty;1152;288
+brick;empty;1184;384
+brick;pow;1200;384
+note;empty;1488;288
+note;leaf;1536;288
+note;empty;1808;336
+note;empty;1856;320
+note;empty;1904;304
+lucky;star;2128;352

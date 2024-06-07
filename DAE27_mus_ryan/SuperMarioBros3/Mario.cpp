@@ -276,9 +276,11 @@ void Mario::HandlePlayerInput(const Uint8* pStates, float elapsedSec)
 	if ((pStates[SDL_SCANCODE_DOWN] or pStates[SDL_SCANCODE_S])  and m_IsGrounded)
 	{
 		m_MarioState = MarioState::ducking;
+		m_Physics.SetFriction(0.1f);
 	}
 	else
 	{
+		m_Physics.SetFriction(0.4f);
 		m_MarioState = MarioState::none;
 	}
 
@@ -287,7 +289,7 @@ void Mario::HandlePlayerInput(const Uint8* pStates, float elapsedSec)
 		m_AccJumpSec += elapsedSec;
 		if (m_IsGrounded)
 		{
-			m_CenterPos.y++;
+			m_CenterPos.y += 2.f;
 			SoundManager::getInstance().PlayEffect(SoundManager::SoundEffects::jump);
 			m_Physics.SetPlayerSpeed(Vector2f{ m_Physics.GetPlayerSpeed().x,140.f });
 			m_IsGrounded = false;
@@ -296,12 +298,17 @@ void Mario::HandlePlayerInput(const Uint8* pStates, float elapsedSec)
 		{
 			m_Physics.SetPlayerSpeed(Vector2f{ m_Physics.GetPlayerSpeed().x,170.f });
 		}
-
+		if (m_MarioType == MarioType::leaf and !m_IsGrounded and m_Physics.GetPlayerSpeed().y < 0)
+		{
+			m_Physics.SetPlayerSpeed(Vector2f{ m_Physics.GetPlayerSpeed().x,-70.f });
+		}
+	
 		//std::cout << m_AccJumpSec << std::endl;
 	}
 	else
 	{
 		m_AccJumpSec = 0;
+		
 	}
 	if(m_IsGrounded)
 	{

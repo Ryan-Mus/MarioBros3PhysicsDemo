@@ -1,0 +1,13 @@
+EnemyType;Position x;Position y;Velocity x;Velocity y
+goomba;600;400;-35;0
+goomba;1320;360;-35;0
+goomba;1360;290;-35;0
+goomba;1740;390;-35;0
+goomba;1700;355;-35;0
+goomba;2020;400;-35;0
+paragoomba;940;350;-35;0
+paragoomba;1570;335;-35;0
+paragoomba;2600;415;-35;0
+piranha;1191;304;;
+piranha;1768;384;;
+piranha;2072;400;;

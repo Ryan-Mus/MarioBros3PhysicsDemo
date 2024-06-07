@@ -8,7 +8,7 @@
 #include "UI.h"
 
 Physics::Physics(const std::vector<std::vector<Point2f>>& mapVertices):
-    m_MapVertices{mapVertices}, m_Mass{1},m_BounceEnemy{0.5f},m_DynFriction{0.4f},m_StatFriction{0.5f},m_CollisionCounter{},m_Lives{2},
+    m_MapVertices{mapVertices}, m_Mass{1},m_DynFriction{0.4f},m_StatFriction{0.5f},m_CollisionCounter{},m_Lives{2},
     m_Radius{10},m_vFriction{},m_vGravity{0,-600}, m_vNormal{}, m_vPlayerInput{},m_vReactForce{},m_Velocity{},m_IsImmune{false}, m_ImmuneTime{0}
 {
 }
@@ -94,6 +94,12 @@ void Physics::SetPlayerInput(const Vector2f& playerForce)
 void Physics::SetRadius(float radius) noexcept
 {
     m_Radius = radius;
+}
+
+void Physics::SetFriction(float friction) noexcept
+{
+    m_DynFriction = friction;
+    m_StatFriction = friction + 0.1f;
 }
 
 Vector2f Physics::GetPlayerSpeed() const noexcept
@@ -216,6 +222,7 @@ void Physics::LoseLife()
     }
     if (m_Lives == 0)
     {
+        SoundManager::getInstance().StopBackground();
         SoundManager::getInstance().PlayEffect(SoundManager::SoundEffects::lost);
     }
     MakeImmune(3.f);

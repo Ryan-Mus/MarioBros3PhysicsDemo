@@ -40,10 +40,13 @@ private:
 	TextureManager* m_pTextureManager;
 
 	bool m_IsPauzed{ false };
+	bool m_IsCompleted{ false };
 	float DeathAccSec{};
 	// FUNCTIONS
 	void Initialize();
 	void InitTextures();
+	bool GetBlocksFromCSVFile(const std::string& filepath ,std::vector<Block*>& blockVector);
+	bool GetEnemiesFromCSVFile(const std::string& filepath, std::vector<Enemy*>& blockVector);
 	void Cleanup( );
 	void ClearBackground( ) const;
 };
