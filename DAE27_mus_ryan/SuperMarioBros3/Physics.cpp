@@ -225,7 +225,7 @@ void Physics::LoseLife()
         SoundManager::getInstance().StopBackground();
         SoundManager::getInstance().PlayEffect(SoundManager::SoundEffects::lost);
     }
-    MakeImmune(3.f);
+    MakeImmune(2.5f);
 }
 
 bool Physics::HandleBlockCollision(const Point2f& pos, const std::vector<Block*>& blocks)
